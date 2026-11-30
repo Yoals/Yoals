@@ -73,7 +73,7 @@
     </div>
     <nav aria-label="Main">${items.map((a) => `<a href="${a.getAttribute("href")}"${a.hasAttribute("aria-current") ? ' aria-current="page"' : ""}>${a.textContent}</a>`).join("")}</nav>
     <div class="cta"><a class="btn primary" href="check.html">Check a token</a><button class="btn" type="button" id="nav-wallet">Connect wallet</button></div>
-    <div class="social"><a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GitHub ↗</a></div>`;
+    <div class="social"><a href="https://x.com/yoalsagent" target="_blank" rel="noopener">X ↗</a><a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GitHub ↗</a></div>`;
   document.body.appendChild(menu);
 
   const open = () => { menu.hidden = false; document.body.classList.add("nav-open"); burger.setAttribute("aria-expanded", "true"); syncWallet(); document.getElementById("nav-close").focus(); };
