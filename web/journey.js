@@ -118,16 +118,27 @@ function build() {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   // ---- markup
-  root.style.height = `${CH * 100}svh`;
+  // One full screen for the opening, then a shorter stretch of scroll per chapter, so the tool is never far away.
+  root.style.height = `${100 + story.chapters.length * (small ? 50 : 65)}svh`;
+  // Check and Wallet Scan take their input right in the opening: paste, press Enter, get the result.
+  const QUICK = {
+    check: { param: "token", label: "Token address", ph: "Token address (0x…)", btn: "Check" },
+    scan: { param: "address", label: "Wallet address", ph: "Wallet address (0x…)", btn: "Scan" },
+  }[page];
+  const cta = QUICK
+    ? `<form class="j-quick" id="j-quick" novalidate><label class="sr-only" for="j-in">${esc(QUICK.label)}</label><input id="j-in" autocomplete="off" spellcheck="false" placeholder="${esc(QUICK.ph)}"><button class="btn primary" type="submit">${esc(QUICK.btn)}</button></form>
+      <p class="j-err" id="j-err" hidden>That is not a valid address. It starts with 0x and has 42 characters.</p>
+      <div class="j-cta j-cta-sm"><a class="btn" href="#app" data-ch="1">How it works ↓</a><a class="btn" href="#app" data-go="app">Open the full tool ↓</a></div>`
+    : `<div class="j-cta"><a class="btn primary" href="#app" data-go="app">${esc(story.cta)}</a><a class="btn" href="#app" data-ch="1">How it works ↓</a></div>`;
   root.innerHTML = `
   <div class="j-stage" id="j-stage">
     <canvas id="j3d" aria-hidden="true"></canvas>
     <div class="j-hero" id="j-hero">
       <p class="j-kicker"><span class="j-mark" aria-hidden="true"></span>YOALS</p>
-      <p class="j-word" aria-hidden="true">${esc(story.word)}</p>
+      <p class="j-word${story.word.length > 6 ? " j-long" : ""}" aria-hidden="true">${esc(story.word)}</p>
       <p class="j-tag">${esc(story.tag)}</p>
       <p class="j-sub">${esc(story.sub)}</p>
-      <div class="j-cta"><a class="btn primary" href="#app" data-go="app">${esc(story.cta)}</a><a class="btn" href="#app" data-ch="1">How it works ↓</a></div>
+      ${cta}
       <div class="j-chips">${story.chips.map((c, i) => `<a href="#app" data-ch="${i + 1}">${esc(c)}</a>`).join("")}</div>
       <span class="j-cue" aria-hidden="true">SCROLL · THE HAND TURNS THE WORLD<i></i></span>
     </div>
@@ -150,8 +161,21 @@ function build() {
     const total = root.offsetHeight - innerHeight;
     scrollTo({ top: root.offsetTop + (total * Number(a.dataset.ch)) / (CH - 1), behavior: reduce ? "auto" : "smooth" });
   }));
-  // A link that carries a token or an address (or #app) goes straight to the tool.
-  if (/[?&](token|address)=/.test(location.search) || location.hash === "#app") requestAnimationFrame(() => goApp(false));
+  // The quick form in the opening: a valid address reloads the page with it, which runs the tool and jumps to the result.
+  const qf = root.querySelector("#j-quick");
+  if (qf) qf.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = root.querySelector("#j-in").value.trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(v)) { root.querySelector("#j-err").hidden = false; return; }
+    location.href = `${location.pathname}?${QUICK.param}=${encodeURIComponent(v)}`;
+  });
+  // A link that carries a token or an address (or #app) goes straight to the tool. A timer backs up the
+  // animation frame, which never fires while the tab is in the background.
+  if (/[?&](token|address)=/.test(location.search) || location.hash === "#app") {
+    let jumped = false;
+    const jump = () => { if (!jumped) { jumped = true; goApp(false); } };
+    requestAnimationFrame(jump); setTimeout(jump, 120);
+  }
 
   const progress = () => {
     const r = root.getBoundingClientRect(), total = root.offsetHeight - innerHeight;

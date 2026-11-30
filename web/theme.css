@@ -125,8 +125,20 @@ a{color:inherit}
 .j-mark{width:22px;height:22px;border-radius:50%;background:#010408 url(mark.png?v=2) center/cover;box-shadow:0 0 0 1px rgba(34,228,255,.7)}
 .j-word{font:600 clamp(72px,15vw,210px)/.92 var(--f-display);letter-spacing:.1em;margin:0 0 0 .1em;color:#EAFBFF;
   text-shadow:0 0 30px rgba(34,228,255,.55),0 0 90px rgba(34,228,255,.3)}
+.j-word.j-long{font-size:clamp(56px,11.5vw,170px)}
 .j-tag{margin-top:18px;font:500 13px var(--f-mono);letter-spacing:.36em;color:#BFEFFA}
-.j-sub{margin-top:10px;color:rgba(214,244,250,.8);font-size:16.5px;max-width:54ch}
+.j-sub{margin-top:10px;color:#E3F8FC;font-size:16.5px;max-width:54ch;padding:6px 14px;border-radius:12px;
+  background:rgba(2,10,18,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 10px rgba(2,8,20,.9)}
+.j-quick{display:flex;gap:8px;margin-top:22px;width:min(560px,100%);padding:6px;border-radius:14px;border:1px solid rgba(34,228,255,.45);
+  background:rgba(2,12,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 40px rgba(34,228,255,.18)}
+.j-quick input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:500 15px var(--f-mono);padding:10px 12px;outline:0}
+.j-quick input::placeholder{color:rgba(214,244,250,.55)}
+.j-quick:focus-within{border-color:var(--accent)}
+.j-quick .btn{padding:11px 22px;font-weight:700}
+.j-err{margin-top:10px;color:#FFB4C2;font-size:14px;background:rgba(2,10,18,.7);padding:4px 12px;border-radius:8px}
+.j-cta-sm{margin-top:14px}
+.j-cta-sm .btn{padding:9px 16px;font-size:14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .j-cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;justify-content:center}
 .j-cta .btn{padding:13px 22px;font-weight:600}
 .j-cta .btn:not(.primary){background:rgba(2,14,22,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -155,6 +167,8 @@ a{color:inherit}
 @media (max-width:760px){
   .journey{margin-top:-60px}
   .j-word{letter-spacing:.05em;margin-left:.05em}
+  .j-word.j-long{font-size:min(15vw,calc(96vw / 6.4));letter-spacing:.02em;margin-left:.02em}
+  .j-quick .btn{padding:11px 16px}
   .j-tag{letter-spacing:.2em;font-size:11px}
   .j-card{left:12px;right:12px;width:auto;top:auto;bottom:16px;margin-top:0;padding:18px}
   .j-dots{display:none}

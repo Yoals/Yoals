@@ -10,6 +10,7 @@
 <meta property="og:title" content="YOALS · See who bundled it before you buy">
 <meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
 <meta property="og:url" content="https://yoalsagent.com/">
+<link rel="canonical" href="https://yoalsagent.com/">
 <meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,7 +56,7 @@ a{color:inherit}
 @keyframes p{50%{opacity:.35}}
 .hud-bot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
   padding:14px max(20px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
-  background:linear-gradient(rgba(1,4,8,0),rgba(1,4,8,.85));font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--cyan-2);pointer-events:none}
+  background:linear-gradient(rgba(1,4,8,0),rgba(1,4,8,.85));font:500 12px var(--mono);letter-spacing:.08em;color:rgba(190,240,250,.85);pointer-events:none}
 .hud-bot > *{pointer-events:auto}
 .hud-bot .legend p{margin:3px 0;display:flex;gap:8px;align-items:center}
 .hud-bot .legend i{color:var(--cyan);font-style:normal}
@@ -68,6 +69,9 @@ a{color:inherit}
 .hud-bot .ctl{text-align:right}
 .hud-bot .ctl a{color:var(--cyan-2);text-decoration:none;margin-left:12px}
 .hud-bot .ctl a:hover{color:var(--cyan)}
+.hud-bot .ctl .risk{margin-bottom:6px}
+.hud-bot .ctl .risk a{color:#C9CFFF;margin-left:0}
+.hud-bot .ctl .risk a:hover{color:#fff}
 /* fallback: no WebGL (or an error) shows the doors as a list over the mark */
 .doors-list{position:fixed;inset:0;z-index:4;display:none;place-content:center;gap:10px;padding:110px 20px 90px;
   background:url(mark.png?v=2) center 30%/220px no-repeat;grid-template-columns:repeat(2,minmax(0,220px))}
@@ -94,7 +98,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<h1 class="sr">YOALS: the safety layer for onchain agents on Elysium</h1>
+<p class="sr">YOALS: the safety layer for onchain agents on Elysium</p>
 <canvas id="atlas" aria-hidden="true"></canvas>
 <nav class="atlas-labels" id="atlas-labels" aria-label="Enter YOALS"></nav>
 
@@ -128,7 +132,8 @@ a{color:inherit}
   <div class="cue">[ CLICK A TOWER TO ENTER ]</div>
   <div class="ctl">
     <p class="hint">DRAG = ORBIT · RIGHT DRAG = MOVE · SCROLL = ZOOM</p>
-    <p><a href="terms.html">TERMS</a><a href="privacy.html">PRIVACY</a><a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GITHUB ↗</a></p>
+    <p class="risk"><a href="docs.html#limits">⚠ ELYSIUM IS A NEW CHAIN · MAINNET SINCE 9 NOV 2026 · RPC MAX 10K LOGS · NO EXPLORER API · READ THE LIMITS ↗</a></p>
+    <p><a href="status.html">STATUS</a><a href="watchlist.html">WATCHLIST</a><a href="terms.html">TERMS</a><a href="privacy.html">PRIVACY</a><a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GITHUB ↗</a></p>
   </div>
 </footer>
 

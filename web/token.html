@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>$YOALS · YOALS</title>
-<meta name="description" content="$YOALS, the YOALS token on Elysium, launched on Montra. The only official contract address is the one on this page.">
+<meta name="description" content="$YOALS, the token of YOALS on Elysium, launching on Montra. The only official contract address is the one published on this page.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YOALS">
 <meta property="og:title" content="$YOALS on Elysium">
-<meta property="og:description" content="$YOALS, the YOALS token on Elysium, launched on Montra. The only official contract address is the one on this page.">
+<meta property="og:description" content="$YOALS, the token of YOALS on Elysium, launching on Montra. The only official contract address is the one published on this page.">
 <meta property="og:url" content="https://yoalsagent.com/token">
+<link rel="canonical" href="https://yoalsagent.com/token">
 <meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="YOALS: the safety layer for onchain agents on Elysium.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$YOALS on Elysium">
-<meta name="twitter:description" content="$YOALS, the YOALS token on Elysium, launched on Montra. The only official contract address is the one on this page.">
+<meta name="twitter:description" content="$YOALS, the token of YOALS on Elysium, launching on Montra. The only official contract address is the one published on this page.">
 <meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
 <link rel="icon" href="mark-64.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="mark.png?v=2">
@@ -24,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 <style>
 /* $YOALS: one card with the official contract address, read from deployments/yoals-token.json */
 .tk-hero{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -47,6 +48,19 @@ section{margin-top:36px;max-width:780px}
 section h2{font-size:24px;font-weight:800;margin-bottom:8px}
 section p,section li{color:var(--ink-2)}
 ol.steps{line-height:1.8;padding-left:20px}
+ol.steps li,.tk-list li{margin-top:6px}
+ol.steps strong,.tk-list strong{color:var(--ink)}
+.tk-lede{max-width:640px;font-size:17px}
+@media (min-width:641px){.tk-facts4{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.tk-facts4{grid-template-columns:1fr 1fr}}
+.tk-facts b i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:middle;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.tk-facts b.tk-live i{background:var(--mint,#3DFFB4);box-shadow:0 0 10px var(--mint,#3DFFB4)}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:640px){.tk-grid{grid-template-columns:1fr}}
+.tk-tool{display:grid;gap:6px;padding:16px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--ink-2);font-size:14.5px;transition:border-color .2s}
+.tk-tool:hover{border-color:var(--accent)}
+.tk-tool b{color:var(--ink);font-size:17px}
+.tk-list{padding-left:20px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -59,19 +73,20 @@ ol.steps{line-height:1.8;padding-left:20px}
 
 <main class="wrap">
   <header class="page-head">
-    <span class="eyebrow">Token</span>
+    <span class="eyebrow" id="tk-eyebrow">Token · Launching soon</span>
     <div class="tk-hero" style="margin-top:14px">
       <span class="tk-mark" aria-hidden="true"></span>
       <h1><em>$</em>YOALS</h1>
     </div>
-    <p>The YOALS token on Elysium, launched on Montra.</p>
+    <p class="tk-lede">The token of YOALS, the safety layer for onchain agents on Elysium. $YOALS launches on Montra. The official contract address will be published on this page the moment it goes live, and nowhere before it.</p>
   </header>
 
   <div class="tk-card">
-    <div class="tk-facts">
+    <div class="tk-facts tk-facts4">
       <div><span>Ticker</span><b>$YOALS</b></div>
       <div><span>Chain</span><b>Elysium</b></div>
       <div><span>Launchpad</span><b>Montra</b></div>
+      <div><span>Status</span><b id="tk-status" class="tk-pre"><i aria-hidden="true"></i>Pre-launch</b></div>
     </div>
     <div class="tk-ca">
       <span>Official contract address</span>
@@ -84,6 +99,36 @@ ol.steps{line-height:1.8;padding-left:20px}
       <a class="btn" id="a-ex" href="#" target="_blank" rel="noopener">Explorer ↗</a>
     </div>
   </div>
+
+  <section>
+    <h2>What YOALS is building</h2>
+    <p>AI agents are starting to trade onchain on their own. Most of what they can buy is new, unaudited and, too often, built to trap the buyer. YOALS is the layer that sits between an agent, or a person, and that risk:</p>
+    <div class="tk-grid">
+      <a class="tk-tool" href="check.html"><b>Check</b><span>A safety score for any Elysium token in seconds. YOALS simulates a buy and a sell through the token's real pool, then reads the owner's powers, the taxes, the liquidity and who holds the supply.</span></a>
+      <a class="tk-tool" href="guard.html"><b>Guard</b><span>A wallet your agent can trade from but cannot empty. Daily caps, per-trade caps and approved recipients are enforced by the contract itself, and withdrawals only ever go back to the owner.</span></a>
+      <a class="tk-tool" href="scan.html"><b>Wallet Scan and Launches</b><span>Every token and open approval in a wallet, the riskiest first, and every new launch on Montra, Ascend and Eleos with a quick check as it lands.</span></a>
+      <a class="tk-tool" href="docs.html"><b>API and MCP</b><span>The same check over HTTP or MCP, free, so any agent can ask before it buys and refuse when the answer is no.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How the launch works</h2>
+    <ol class="steps">
+      <li><strong>$YOALS launches on Montra</strong>, the launchpad on Elysium.</li>
+      <li><strong>The address goes up here first.</strong> When it does, this page switches from pre-launch to live and the buttons to check it, swap it and open it on Montra and the explorer turn on.</li>
+      <li><strong>Same rules as every other token.</strong> YOALS Check scores $YOALS exactly like any other token: no points added and no warnings hidden. If we bent the rules for our own token, you could not trust the score on anyone else's.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What we stand by</h2>
+    <ul class="tk-list">
+      <li><strong>No price talk.</strong> We do not promise returns, targets or listings. We ship tools and let them speak.</li>
+      <li><strong>Open code.</strong> The contracts and the website are public on <a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GitHub</a> under the MIT license.</li>
+      <li><strong>Verified contracts.</strong> Every YOALS contract is listed with its address on the <a href="contracts.html">Contracts</a> page and can be checked against the published source.</li>
+      <li><strong>Free tools.</strong> Check, Wallet Scan, Launches and the API cost nothing to use, with or without the token.</li>
+    </ul>
+  </section>
 
   <section>
     <h2>Avoid fake $YOALS</h2>
@@ -100,7 +145,7 @@ ol.steps{line-height:1.8;padding-left:20px}
 
 <footer id="site-footer"></footer>
 <script src="logo.js?v=2"></script>
-<script src="footer.js?v=6"></script>
+<script src="footer.js?v=8"></script>
 <script src="nav.js?v=5"></script>
 <script>
 (function(){
@@ -112,10 +157,12 @@ ol.steps{line-height:1.8;padding-left:20px}
     .catch(() => ({}))
     .then((t) => {
       if (!isAddr(t.address)) {
-        $("ca-box").innerHTML = '<p class="wait">Not published yet. Until an address appears here, any $YOALS address you see elsewhere is not official.</p>';
+        $("ca-box").innerHTML = '<p class="wait">Not live yet. The address appears here the moment $YOALS launches on Montra. Until then, any $YOALS address you see elsewhere is not official.</p>';
         return;
       }
       const a = t.address;
+      $("tk-eyebrow").textContent = "Token · Live on Montra";
+      $("tk-status").className = "tk-live"; $("tk-status").innerHTML = '<i aria-hidden="true"></i>Live';
       $("ca-box").innerHTML = `<div class="row"><code>${a}</code><button class="btn sm" type="button" id="copy">Copy</button></div>`;
       $("copy").addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(a); $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy"), 1500); } catch (_) {}

@@ -9,7 +9,8 @@
 <meta property="og:site_name" content="YOALS">
 <meta property="og:title" content="YOALS · See who bundled it before you buy">
 <meta property="og:description" content="Guarded wallets for AI agents on Elysium: daily and per-trade limits, approved recipients and contracts only, withdrawals only to the owner.">
-<meta property="og:url" content="https://yoalsagent.com/guard.html">
+<meta property="og:url" content="https://yoalsagent.com/guard">
+<link rel="canonical" href="https://yoalsagent.com/guard">
 <meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 <style>
 /* Layout: intro + create form, then one console per Guard: status, balances, limits, allowlists, activity */
 .head{padding-block:48px 24px;display:grid;gap:12px;max-width:760px}
@@ -99,9 +100,10 @@ section{margin-top:16px}
 <main class="wrap">
   <header class="head" id="app">
     <span class="status" id="netstatus">Elysium</span>
-    <h2 class="app-h">Enter the vault</h2>
+    <h1 class="app-h">Enter the vault</h1>
     <p>Create a Guard, fund it, and give your agent its own key. The agent can only spend within your daily and per-trade limits, only pay addresses you approve, and every withdrawal goes back to you.</p>
     <p class="note" id="deploynote" hidden></p>
+    <p class="callout" id="limits"><strong>Know the limits before you fund a Guard.</strong> Guard holds native HYPE and <strong>standard ERC-20 tokens only</strong>. Do not use it with <strong>fee-on-transfer</strong> tokens (they take a cut on every transfer, so the Guard's limits and balances stop matching) or <strong>rebasing</strong> tokens (their balances change on their own). Many launchpad and meme tokens with a buy or sell tax work like fee-on-transfer: run a token through <a href="check.html">Check</a> first and keep it out of a Guard if Check shows a tax. Elysium itself is a new chain, mainnet since 9 November 2026. <a href="docs.html#limits">All limits</a></p>
   </header>
 
   <div class="grid2">
@@ -149,7 +151,7 @@ section{margin-top:16px}
       <article><h3>Verified on Sourcify</h3><p>The Guard factory's code is published and matched exactly on Sourcify. <a href="contracts.html">See the addresses</a>.</p></article>
       <article><h3>Open source</h3><p>Every contract and this website are public on <a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GitHub ↗</a>.</p></article>
       <article><h3>Tested</h3><p>Hardhat tests, including fuzz tests that try random limits and amounts against the rules.</p></article>
-      <article><h3>Not audited</h3><p>No outside firm has audited the contracts yet. Start small, and keep only what the agent needs in a Guard.</p></article>
+      <article><h3>Start small</h3><p>Smart contracts can have bugs. Keep only what the agent needs in a Guard, and set limits you are willing to lose.</p></article>
     </div>
   </section>
 
@@ -161,7 +163,7 @@ section{margin-top:16px}
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script src="rpc.js?v=10"></script>
 <script src="logo.js?v=2"></script>
-<script src="footer.js?v=6"></script>
+<script src="footer.js?v=8"></script>
 <script src="nav.js?v=5"></script>
 <script src="wallet.js?v=2"></script>
 <script src="txkit.js?v=6"></script>
@@ -372,6 +374,6 @@ section{margin-top:16px}
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="journey.js?v=7"></script>
+<script type="module" src="journey.js?v=8"></script>
 </body>
 </html>

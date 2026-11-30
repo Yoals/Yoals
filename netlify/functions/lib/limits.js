@@ -23,10 +23,10 @@ function clientIp(event) {
 }
 
 /** @returns {{ ok: boolean, remaining: number, retryAfter: number }} */
-async function rateLimit(event) {
+async function rateLimit(event, { limit = LIMIT_PER_MIN, prefix = "rl" } = {}) {
   const ip = clientIp(event);
   const minute = Math.floor(Date.now() / 60000);
-  const key = `rl/${minute}/${ip}`;
+  const key = `${prefix}/${minute}/${ip}`;
   const retryAfter = 60 - Math.floor((Date.now() / 1000) % 60);
   let count = 0;
   const s = store(event);
@@ -40,16 +40,16 @@ async function rateLimit(event) {
     memHits.set(key, count);
     if (memHits.size > 5000) memHits.clear();
   }
-  return { ok: count <= LIMIT_PER_MIN, remaining: Math.max(0, LIMIT_PER_MIN - count), retryAfter };
+  return { ok: count <= limit, remaining: Math.max(0, limit - count), retryAfter };
 }
 
-async function cached(event, cacheKey, compute) {
+async function cached(event, cacheKey, compute, ttlSeconds = CACHE_SECONDS) {
   const key = `cache/${cacheKey.toLowerCase()}`;
   const now = Date.now();
   const s = store(event);
   try {
     const hit = s ? await s.get(key, { type: "json" }) : memCache.get(key);
-    if (hit && now - hit.at < CACHE_SECONDS * 1000) return { ...hit.value, cached: true };
+    if (hit && now - hit.at < ttlSeconds * 1000) return { ...hit.value, cached: true };
   } catch (_) {}
   const value = await compute();
   const entry = { at: now, value };
@@ -61,6 +61,17 @@ async function cached(event, cacheKey, compute) {
     }
   } catch (_) {}
   return value;
+}
+
+// Cache lookup only (never computes): the value, or null when missing or older than ttlSeconds.
+async function peek(event, cacheKey, ttlSeconds = CACHE_SECONDS) {
+  const key = `cache/${cacheKey.toLowerCase()}`;
+  const s = store(event);
+  try {
+    const hit = s ? await s.get(key, { type: "json" }) : memCache.get(key);
+    if (hit && Date.now() - hit.at < ttlSeconds * 1000) return hit.value;
+  } catch (_) {}
+  return null;
 }
 
 // ---- check counter for the Stats page ----
@@ -99,4 +110,4 @@ async function counts(event) {
   return out;
 }
 
-module.exports = { rateLimit, cached, LIMIT_PER_MIN, bump, counts };
+module.exports = { rateLimit, cached, peek, LIMIT_PER_MIN, bump, counts };

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Status</title>
+<meta name="description" content="Live status of every YOALS product on Elysium, checked as you open the page, and the changelog.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS Status and changelog">
+<meta property="og:description" content="Live status of every YOALS product on Elysium, checked as you open the page, and the changelog.">
+<meta property="og:url" content="https://yoalsagent.com/status">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS Status and changelog">
+<meta name="twitter:description" content="Live status of every YOALS product on Elysium, checked as you open the page, and the changelog.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="canonical" href="https://yoalsagent.com/status">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+<style>
+/* Status: one row per product, each checked live; then the changelog */
+section{margin-top:36px;max-width:860px}
+section h2{font-size:24px;font-weight:800;margin-bottom:8px}
+section > p{color:var(--ink-2);margin-bottom:14px}
+.overall{display:flex;align-items:center;gap:12px;margin-top:24px;padding:16px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);max-width:860px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink-2);flex:none}
+.ok .dot{background:var(--good);box-shadow:0 0 10px var(--good)}
+.bad .dot{background:var(--bad,#FF5C7A);box-shadow:0 0 10px var(--bad,#FF5C7A)}
+.slow .dot{background:var(--warn)}
+.st{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.st .r{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 16px;border-top:1px solid var(--rule);align-items:center}
+.st .r:first-child{border-top:0}
+.st .r b{display:flex;align-items:center;gap:10px}
+.st .r small{grid-column:1/-1;color:var(--ink-2);font-size:13px}
+.st .r .s{font:500 13px var(--f-mono);color:var(--ink-2);white-space:nowrap}
+.st .r.ok .s{color:var(--good)}.st .r.bad .s{color:var(--bad,#FF5C7A)}.st .r.slow .s{color:var(--warn)}
+.log{list-style:none;padding:0;margin:0;border-left:1px solid var(--rule)}
+.log li{position:relative;padding:0 0 18px 20px}
+.log li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.log time{font:500 12.5px var(--f-mono);color:var(--ink-2);letter-spacing:.04em}
+.log p{margin-top:2px}
+.log .tag{display:inline-block;font:600 10.5px var(--f-mono);letter-spacing:.08em;padding:2px 6px;border:1px solid var(--rule-strong);border-radius:4px;margin-right:6px;color:var(--accent)}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">Status</span>
+    <h1 style="margin-top:10px">Is YOALS working right now?</h1>
+    <p>Every part is checked live from the YOALS server when you open this page. Nothing here is typed in by hand.</p>
+  </header>
+
+  <div class="overall" id="overall"><span class="dot"></span><span id="overall-t">Checking…</span></div>
+
+  <section>
+    <h2>Products</h2>
+    <div class="st" id="products"></div>
+    <p class="note" id="upd" style="margin-top:10px">Reading…</p>
+  </section>
+
+  <section>
+    <h2>What they run on</h2>
+    <div class="st" id="parts"></div>
+  </section>
+
+  <section id="changelog">
+    <h2>Changelog</h2>
+    <p>What changed, newest first. Every change is also a public commit on <a href="https://github.com/Yoals/Yoals/commits" target="_blank" rel="noopener">GitHub ↗</a>.</p>
+    <ol class="log">
+      <li><time datetime="2026-11-30">30 Nov 2026</time><p><span class="tag">NEW</span>Status page and changelog. Watchlist: save tokens and see when their score changes. Stats numbers are written into the page on the server, so they show without JavaScript too.</p></li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time><p><span class="tag">FASTER</span>Launches: quick checks run on the server, six at a time, and each result is shared with every visitor for 10 minutes.</p></li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time><p><span class="tag">NEW</span>$YOALS page with the only official contract address.</p></li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time><p><span class="tag">CHANGE</span>New domain: yoalsagent.com.</p></li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time><p><span class="tag">LIVE</span>Guard on Elysium mainnet: YoalsGuardFactory <code>0xd569…A5EA</code>, source verified on Sourcify (exact match).</p></li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time><p><span class="tag">LIVE</span>Check, Wallet Scan, Launches and Swap on Elysium mainnet (chain 99901), including Montra, Ascend and Eleos launchpad pools. HTTP API and MCP server for agents.</p></li>
+      <li><time datetime="2026-11-28">28 Nov 2026</time><p><span class="tag">NEW</span>Wallet Scan: every token in a wallet and every approval still open, with Revoke.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=8"></script>
+<script src="nav.js?v=5"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const row = (name, state, text, note) =>
+    `<div class="r ${state}"><b><span class="dot"></span>${esc(name)}</b><span class="s">${esc(text)}</span>${note ? `<small>${note}</small>` : ""}</div>`;
+  const label = (x, okText) => (x && x.ok ? ["ok", okText] : ["bad", "Down"]);
+
+  async function mcp() {
+    const t = performance.now();
+    try {
+      const r = await fetch("/mcp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) });
+      const j = await r.json();
+      return { ok: !!(j.result && j.result.tools && j.result.tools.length), ms: Math.round(performance.now() - t) };
+    } catch (_) { return { ok: false }; }
+  }
+
+  Promise.all([fetch("/api/status", { cache: "no-store" }).then((r) => r.json()).catch(() => ({})), mcp()]).then(([s, m]) => {
+    const rpc = s.rpc || {}, eng = s.engine || {}, g = s.guard || {}, st = s.store || {};
+    const rpcSlow = rpc.ok && rpc.ms > 3000;
+    const chain = rpc.ok ? (rpcSlow ? "slow" : "ok") : "bad";
+    const P = [
+      ["Check", eng.ok && rpc.ok ? "ok" : "bad", eng.ok && rpc.ok ? "Operational" : "Down", "Token safety checks on the website. Needs the check engine and the Elysium RPC."],
+      ["Wallet Scan", chain, rpc.ok ? (rpcSlow ? "Slow" : "Operational") : "Down", "Reads balances and approvals straight from the Elysium RPC."],
+      ["Launches", eng.ok && rpc.ok ? chain : "bad", eng.ok && rpc.ok ? (rpcSlow ? "Slow" : "Operational") : "Down", "New pools from the last hour, each with a quick check."],
+      ["Swap", chain, rpc.ok ? (rpcSlow ? "Slow" : "Operational") : "Down", "Quotes and swaps through Uniswap's contracts on Elysium, from your own wallet."],
+      ["Guard", g.ok ? "ok" : "bad", g.ok ? "Operational" : "Down", g.ok ? `Guard factory answers · ${g.guards} Guard${g.guards === 1 ? "" : "s"} created` : "Could not read the Guard factory."],
+      ["HTTP API", eng.ok ? "ok" : "bad", eng.ok ? "Operational" : "Down", "GET /api/check for agents and scripts."],
+      ["MCP server", m.ok ? "ok" : "bad", m.ok ? `Operational · ${m.ms} ms` : "Down", "POST /mcp, the yoals_check_token tool."],
+    ];
+    $("products").innerHTML = P.map((p) => row(...p)).join("");
+    $("parts").innerHTML = [
+      row("Elysium RPC", chain, rpc.ok ? `${rpc.ms} ms${rpcSlow ? " · slow" : ""}` : "Down", rpc.ok ? `Latest block ${Number(rpc.block).toLocaleString("en-US")}, ${rpc.ageSec} s old` : esc(rpc.error || "No answer")),
+      row("Check engine", ...label(eng, eng.ok ? `${eng.ms} ms` : ""), eng.ok ? `Test check: ${esc(eng.sample)}` : esc(eng.error || "No answer")),
+      row("Server storage", ...label(st, st.ok ? `${st.ms} ms` : ""), "Rate limits, the shared result cache and the check counter."),
+    ].join("");
+    const states = P.map((p) => p[1]);
+    const o = $("overall");
+    if (states.every((x) => x === "ok")) { o.className = "overall ok"; $("overall-t").textContent = "All systems operational"; }
+    else if (states.includes("bad")) { o.className = "overall bad"; $("overall-t").textContent = "Some parts are down. See below."; }
+    else { o.className = "overall slow"; $("overall-t").textContent = "Working, but the Elysium RPC is slow right now."; }
+    $("upd").textContent = s.at ? `Checked ${new Date(s.at).toLocaleTimeString()} (refreshed at most every 30 seconds).` : "Could not reach the YOALS server.";
+  });
+})();
+</script>
+</body>
+</html>

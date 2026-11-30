@@ -9,7 +9,8 @@
 <meta property="og:site_name" content="YOALS">
 <meta property="og:title" content="YOALS · See who bundled it before you buy">
 <meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
-<meta property="og:url" content="https://yoalsagent.com/stats.html">
+<meta property="og:url" content="https://yoalsagent.com/stats">
+<link rel="canonical" href="https://yoalsagent.com/stats">
 <meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 <style>
 /* Layout: grouped stat tiles per product; every number is read live from the chain */
 .grp{margin-top:32px}
@@ -70,7 +71,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script src="rpc.js?v=10"></script>
 <script src="logo.js?v=2"></script>
-<script src="footer.js?v=6"></script>
+<script src="footer.js?v=8"></script>
 <script src="nav.js?v=5"></script>
 <script src="probe-code.js?v=8"></script>
 <script src="check.js?v=20"></script>
@@ -98,7 +99,10 @@
     const dep = r.ok ? await r.json() : null;
     if (!dep || !dep.guardFactory) { set("m-guards", "—"); set("g-note", "being deployed to Elysium"); return; }
     const f = new ethers.Contract(dep.guardFactory, ["function guardCount() view returns (uint256)"], p);
-    set("m-guards", n(await f.guardCount()));
+    const count = await f.guardCount();
+    // A brand-new factory has no Guards yet: say it is live and invite the first one instead of showing a bare 0.
+    if (count === 0n) { set("m-guards", "Live"); document.getElementById("g-note").innerHTML = 'on Elysium · <a href="guard.html">create the first Guard</a>'; return; }
+    set("m-guards", n(count));
   }
   async function checks() {
     const r = await fetch("/api/count", { cache: "no-store" });

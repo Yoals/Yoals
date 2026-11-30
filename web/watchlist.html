@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Watchlist</title>
+<meta name="description" content="Save Elysium tokens and see when their YOALS safety score changes: new owner powers, a tax switched on, liquidity pulled.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS Watchlist">
+<meta property="og:description" content="Save Elysium tokens and see when their YOALS safety score changes.">
+<meta property="og:url" content="https://yoalsagent.com/watchlist">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS Watchlist">
+<meta name="twitter:description" content="Save Elysium tokens and see when their YOALS safety score changes.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="canonical" href="https://yoalsagent.com/watchlist">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+<style>
+/* Watchlist: tokens saved in this browser, re-checked on open and every 5 minutes while open */
+.add{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;max-width:860px}
+.add input{flex:1 1 320px;min-width:0;background:var(--surface);border:1px solid var(--rule-strong);border-radius:10px;padding:12px 14px;color:var(--ink);font:500 15px var(--f-mono)}
+.alerts{margin-top:18px;max-width:860px}
+.alerts .callout{margin-bottom:10px}
+.wl{margin-top:18px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;max-width:860px}
+.wl .r{display:grid;grid-template-columns:1.4fr auto 1.6fr auto;gap:8px 16px;align-items:center;padding:14px 16px;border-top:1px solid var(--rule)}
+.wl .r:first-child{border-top:0}
+.wl .tok b{display:block}
+.wl .tok small{color:var(--ink-2);font:500 12px var(--f-mono)}
+.wl .why{color:var(--ink-2);font-size:14px}
+.wl .act{display:flex;gap:12px;font-size:14px;white-space:nowrap}
+.wl .act button{background:none;border:0;color:var(--ink-2);cursor:pointer;font:inherit;padding:0}
+.wl .chg{display:block;font:600 12px var(--f-mono);margin-top:4px}
+.wl .chg.down{color:var(--bad)}.wl .chg.up{color:var(--good)}
+.pill{display:inline-flex;font:600 13px var(--f-mono);padding:6px 10px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap}
+.pill.safe{color:var(--good)}.pill.careful{color:var(--warn)}.pill.risky,.pill.danger{color:var(--bad)}.pill.wait{color:var(--ink-2)}
+.empty{padding:22px 16px;color:var(--ink-2)}
+@media (max-width:720px){.wl .r{grid-template-columns:1fr auto}.wl .why{grid-column:1/-1}.wl .act{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">Watchlist</span>
+    <h1 style="margin-top:10px">Know when a token changes</h1>
+    <p>Save the tokens you hold or are watching. YOALS re-checks them every time you come back, and every 5 minutes while this page is open, and tells you when a score drops: an owner switching on a tax, a new blacklist, liquidity being pulled.</p>
+  </header>
+
+  <form class="add" id="add">
+    <input id="addr" placeholder="0x… token address on Elysium" spellcheck="false" autocomplete="off" aria-label="Token address">
+    <button class="btn primary" type="submit">Add to watchlist</button>
+    <button class="btn" type="button" id="notify">Turn on browser alerts</button>
+  </form>
+  <p class="note" id="msg" style="margin-top:8px">Saved in this browser only. No account, no wallet, nothing sent about you.</p>
+
+  <div class="alerts" id="alerts"></div>
+  <div class="wl" id="list"></div>
+  <p class="note" id="upd" style="margin-top:10px"></p>
+
+  <p class="callout info" style="margin-top:26px;max-width:860px">Alerts show when you open this page, and as browser notifications while it is open in a tab. A score that stays the same does not prove a token is safe. Not investment advice.</p>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=8"></script>
+<script src="nav.js?v=5"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+  const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a || "");
+  const KEY = "yoals-watchlist-v1", MAX = 30, EVERY = 5 * 60 * 1000;
+
+  // { [addr]: { added, sym, name, last: {score, verdict, key, top, at}, prev: {...} } }
+  let W = {};
+  try { W = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(W)); } catch (_) { $("msg").textContent = "This browser blocks saving, so the list will be lost when you leave."; } };
+
+  function draw() {
+    const rows = Object.entries(W).sort((a, b) => b[1].added - a[1].added);
+    if (!rows.length) { $("list").innerHTML = '<div class="empty">Nothing saved yet. Paste a token address above, or use "Watch" on any <a href="check.html">Check</a> result.</div>'; return; }
+    $("list").innerHTML = rows.map(([a, t]) => {
+      const l = t.last, p = t.prev;
+      const pill = l ? `<span class="pill ${esc(l.key)}">${l.score} · ${esc(l.verdict)}</span>` : t.err ? '<span class="pill wait">Not checked yet</span>' : '<span class="pill wait">Checking…</span>';
+      const d = l && p ? l.score - p.score : 0;
+      const chg = d ? `<span class="chg ${d < 0 ? "down" : "up"}">${d > 0 ? "+" : ""}${d} since ${new Date(p.at).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}</span>` : "";
+      return `<div class="r"><div class="tok"><b>${esc(t.sym || short(a))}</b><small>${t.sym ? esc(t.name ? t.name + " · " : "") + short(a) : "Elysium token"}</small></div>
+        <div>${pill}${chg}</div><div class="why">${l ? esc(l.top) : ""}</div>
+        <div class="act"><a href="check.html?token=${a}">Full scan</a><button type="button" data-rm="${a}">Remove</button></div></div>`;
+    }).join("");
+  }
+
+  async function quick(a) {
+    const r = await fetch("/api/quick?token=" + a, { cache: "no-store" });
+    if (!r.ok) throw new Error("quick " + r.status);
+    return r.json();
+  }
+
+  function alertFor(a, t, d) {
+    const text = `${t.sym || short(a)}: score ${d < 0 ? "dropped" : "rose"} from ${t.prev.score} to ${t.last.score}. ${t.last.top}`;
+    $("alerts").insertAdjacentHTML("afterbegin", `<p class="callout${d < 0 ? "" : " info"}"><strong>${esc(t.sym || short(a))}</strong> ${esc(text.slice(text.indexOf(":") + 1))} <a href="check.html?token=${a}">See the full scan</a></p>`);
+    try { if (d < 0 && "Notification" in window && Notification.permission === "granted") new Notification("YOALS Watchlist", { body: text, icon: "mark.png" }); } catch (_) {}
+  }
+
+  async function refresh() {
+    const list = Object.keys(W);
+    let i = 0;
+    const work = async () => {
+      for (let a; (a = list[i++]); ) {
+        const t = W[a];
+        try {
+          const r = await quick(a);
+          const now = { score: r.score, verdict: r.verdict, key: r.key, top: r.top, at: Date.now() };
+          if (r.sym && !t.sym) Object.assign(t, { sym: r.sym, name: r.name });
+          if (t.last && t.last.score !== now.score) { t.prev = t.last; t.last = now; alertFor(a, t, now.score - t.prev.score); }
+          else if (!t.last) t.last = now;
+          else t.last = { ...now, at: t.last.at }; // unchanged: keep the time it was first seen at this score
+          t.err = false; save(); draw();
+        } catch (_) { t.err = true; draw(); }
+      }
+    };
+    await Promise.all([work(), work(), work()]);
+    $("upd").textContent = list.length ? `Re-checked ${new Date().toLocaleTimeString()}. Next check in 5 minutes while this page is open.` : "";
+  }
+
+  async function add(raw) {
+    const a = String(raw || "").trim().toLowerCase();
+    if (!isAddr(a)) { $("msg").textContent = "That is not a token address. It should start with 0x and be 42 characters long."; return; }
+    if (W[a]) { $("msg").textContent = "Already on your watchlist."; return; }
+    if (Object.keys(W).length >= MAX) { $("msg").textContent = `The watchlist holds up to ${MAX} tokens. Remove one first.`; return; }
+    W[a] = { added: Date.now() };
+    save(); draw();
+    $("msg").textContent = "Added. Checking it now…";
+    try {
+      const r = await quick(a);
+      W[a].last = { score: r.score, verdict: r.verdict, key: r.key, top: r.top, at: Date.now() };
+      if (r.sym) Object.assign(W[a], { sym: r.sym, name: r.name });
+    } catch (_) { W[a].err = true; }
+    save(); draw();
+    $("msg").textContent = "Saved in this browser only. No account, no wallet, nothing sent about you.";
+  }
+
+  $("add").addEventListener("submit", (e) => { e.preventDefault(); add($("addr").value); $("addr").value = ""; });
+  $("list").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) { delete W[b.dataset.rm]; save(); draw(); } });
+  const nb = $("notify");
+  if (!("Notification" in window)) nb.hidden = true;
+  else {
+    const sync = () => { nb.textContent = Notification.permission === "granted" ? "Browser alerts on" : Notification.permission === "denied" ? "Browser alerts blocked" : "Turn on browser alerts"; nb.disabled = Notification.permission !== "default"; };
+    sync(); nb.addEventListener("click", () => Notification.requestPermission().then(sync));
+  }
+
+  const q = new URLSearchParams(location.search).get("add");
+  if (q) try { history.replaceState(null, "", location.pathname); } catch (_) {}
+  draw();
+  (q ? add(q) : Promise.resolve()).then(refresh);
+  setInterval(refresh, EVERY);
+})();
+</script>
+</body>
+</html>

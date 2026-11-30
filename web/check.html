@@ -9,7 +9,8 @@
 <meta property="og:site_name" content="YOALS">
 <meta property="og:title" content="YOALS · See who bundled it before you buy">
 <meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through Montra, Eleos and Uniswap pools, in seconds. Plus guarded wallets for AI agents.">
-<meta property="og:url" content="https://yoalsagent.com/check.html">
+<meta property="og:url" content="https://yoalsagent.com/check">
+<link rel="canonical" href="https://yoalsagent.com/check">
 <meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -153,7 +154,7 @@ nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;
 .fine{margin-top:28px;color:var(--ink-2);font-size:13px;text-align:center;max-width:62ch;margin-inline:auto}
 </style>
 <style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 </head>
 <body>
 <nav class="topnav">
@@ -202,7 +203,7 @@ nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script src="rpc.js?v=10"></script>
 <script src="logo.js?v=2"></script>
-<script src="footer.js?v=6"></script>
+<script src="footer.js?v=8"></script>
 <script src="nav.js?v=5"></script>
 <script src="probe-code.js?v=8"></script>
 <script src="check-holders.js?v=4"></script>
@@ -336,7 +337,7 @@ nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;
         <div>
           <h2 style="color:var(${color})">${r.verdict.text}</h2>
           <div class="idrow"><div class="tlogo" id="tlogo" aria-hidden="true">${esc(initials(i.symbol))}</div><p class="tok">${esc(i.name)} (${esc(i.symbol)}) · ${esc(i.network)}<br>${i.address}<small class="tlogo-note" id="tlogo-note" hidden></small></p></div>
-          <div class="links2"><a href="${i.explorer}" target="_blank" rel="noopener">View on explorer ↗</a>${net === "mainnet" && i.priceUsd ? `<a href="https://dexscreener.com/search?q=${i.address}" target="_blank" rel="noopener">Compare on DexScreener ↗</a>` : ""}</div>
+          <div class="links2">${net === "mainnet" ? `<a href="watchlist.html?add=${i.address}">★ Watch this token</a>` : ""}<a href="${i.explorer}" target="_blank" rel="noopener">View on explorer ↗</a>${net === "mainnet" && i.priceUsd ? `<a href="https://dexscreener.com/search?q=${i.address}" target="_blank" rel="noopener">Compare on DexScreener ↗</a>` : ""}</div>
           <div class="share" aria-label="Share this result">
             <a id="share-x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.4L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Share on X</a>
             <a id="share-tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.1 2.9 11.2c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.1zM9.1 14l9.1-5.8c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14z"/></svg>Telegram</a>
@@ -379,7 +380,23 @@ nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;
     $("error").hidden = true; $("result").hidden = true;
     $("status").hidden = false; $("status").textContent = "Starting…";
     try {
-      const step = (s) => ($("status").textContent = s);
+      // Progress: which step of the check is running, how long it has taken, and how long it usually takes.
+      const STEPS = ["Reading the contract", "Checking if the code can be changed", "Looking for an owner", "Checking who holds the supply",
+        "Finding Uniswap v3 liquidity", "Finding Uniswap v4 and launchpad liquidity", "Simulating a buy, a sell and a transfer"];
+      const t0 = Date.now();
+      let label = "Starting…", n = 0;
+      const paint = () => {
+        const secs = Math.round((Date.now() - t0) / 1000);
+        $("status").textContent = `${n ? `Step ${n} of ${STEPS.length} · ` : ""}${label}  ${secs}s (usually 10–20s)`;
+      };
+      const tick = setInterval(paint, 1000);
+      const step = (s) => {
+        const i = STEPS.findIndex((x) => s.startsWith(x));
+        if (i >= 0) n = Math.max(n, i + 1);
+        label = s; paint();
+      };
+      paint();
+      try {
       let r;
       try {
         net = "mainnet";
@@ -395,6 +412,7 @@ nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;
       startLive(r, net);
       showLogo(r.info, net);
       history.replaceState(null, "", `?net=${net}&token=${encodeURIComponent(r.info.address)}`);
+      } finally { clearInterval(tick); }
     } catch (e) {
       console.error(e);
       $("error").textContent = e.message || "Something went wrong. Try again.";
@@ -410,6 +428,6 @@ nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="journey.js?v=7"></script>
+<script type="module" src="journey.js?v=8"></script>
 </body>
 </html>

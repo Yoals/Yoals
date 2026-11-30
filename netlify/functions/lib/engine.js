@@ -61,4 +61,11 @@ async function quickScore(token, network = "mainnet") {
   return { score: r.score, symbol: r.info.symbol, name: r.info.name, titles: r.findings.map((f) => f.title) };
 }
 
-module.exports = { runCheck, quickScore };
+// Quick check for the Launches list: the same check without the holder analysis, reduced to one row.
+async function launchScore(token) {
+  const r = await YoalsCheck.check("mainnet", String(token || ""), () => {}, { holders: false });
+  const f = r.findings.find((x) => x.level === "bad") || r.findings.find((x) => x.level === "warn");
+  return { score: r.score, verdict: r.verdict.text, key: r.verdict.key, bad: r.findings.some((x) => x.level === "bad"), top: f ? f.title : "No red flags or warnings", sym: String(r.info.symbol || "").slice(0, 14), name: String(r.info.name || "").slice(0, 40) };
+}
+
+module.exports = { runCheck, quickScore, launchScore };
