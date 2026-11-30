@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Docs</title>
+<meta name="description" content="How YOALS works on Elysium: Check, Wallet Scan, Launches, Swap, Guard, the API and MCP server, networks and limits.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS · See who bundled it before you buy">
+<meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta property="og:url" content="https://yoalsagent.com/docs.html">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: See who bundled it before you buy. Token checks and guarded wallets for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS · See who bundled it before you buy">
+<meta name="twitter:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html" aria-current="page">Docs</a></div>
+  </div>
+</nav>
+
+<!-- The 3D journey (journey.js): the hand holding the world, with this page's story in four chapters. -->
+<section class="journey" id="journey" data-page="docs" aria-label="How YOALS Docs works"></section>
+
+<main class="wrap">
+  <header id="app" class="page-head">
+    <span class="eyebrow">Documentation</span>
+    <h1 style="margin-top:10px">YOALS Docs</h1>
+    <p>Everything you need to use YOALS on Elysium as a trader, connect it to an AI agent, or build on its contracts.</p>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="toc" aria-label="On this page">
+      <span class="grp">Start</span>
+      <a href="#overview">Overview</a>
+      <a href="#networks">Network</a>
+      <a href="#wallet">Connect a wallet</a>
+      <span class="grp">Products</span>
+      <a href="#check">Check</a>
+      <a href="#launchpads">Launchpads</a>
+      <a href="#scoring">How scoring works</a>
+      <a href="#scan">Wallet Scan</a>
+      <a href="#launches">Launches</a>
+      <a href="#swap">Swap</a>
+      <a href="#guard">Guard</a>
+      <span class="grp">Build</span>
+      <a href="#api">HTTP API</a>
+      <a href="#mcp">MCP server</a>
+      <a href="#skill">Agent skill file</a>
+      <a href="#contracts">Contracts</a>
+      <span class="grp">More</span>
+      <a href="#limits">Limits</a>
+      <a href="#faq">FAQ</a>
+    </aside>
+
+    <article class="prose">
+      <h2 id="overview">Overview</h2>
+      <p>YOALS is the safety layer for onchain agents on <strong>Elysium</strong>, Kinetiq's Layer 2 for Hyperliquid. It helps people and AI agents trade without walking into scams or draining a wallet.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Product</th><th>What it does</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Check</strong></td><td>Safety score for any token before you buy it</td><td>Live on mainnet</td></tr>
+          <tr><td><strong>Wallet Scan</strong></td><td>Every token in a wallet, checked, and every approval still open, with Revoke</td><td>Live on mainnet</td></tr>
+          <tr><td><strong>Launches</strong></td><td>The newest launches on Montra, Ascend and Eleos, each with a quick check</td><td>Live on mainnet</td></tr>
+          <tr><td><strong>Swap</strong></td><td>Buy and sell through Uniswap, with a check before every buy</td><td>Live on mainnet</td></tr>
+          <tr><td><strong>Guard</strong></td><td>A wallet an agent can use but cannot empty</td><td>Live on mainnet</td></tr>
+          <tr><td><strong>API &amp; MCP</strong></td><td>The same check for agents, over HTTP or MCP</td><td>Live</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Official channels:</strong> <a href="https://yoalsagent.com">yoalsagent.com</a> and the code on <a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GitHub</a>. YOALS has no token, presale or airdrop on Elysium, and YOALS admins never message you first.</p>
+
+      <h2 id="networks">Network</h2>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Mainnet</th><th>Testnet</th></tr></thead>
+        <tbody>
+          <tr><td>Name</td><td>Elysium</td><td>Elysium Testnet</td></tr>
+          <tr><td>Chain ID</td><td class="mono">99901</td><td class="mono">99801</td></tr>
+          <tr><td>RPC</td><td class="mono">https://rpc.elysium.kinetiq.xyz</td><td class="mono">https://testnet-rpc.elysium.kinetiq.xyz</td></tr>
+          <tr><td>Explorer</td><td><a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">elysium.kinetiq.xyz</a></td><td><a href="https://elysium.kinetiq.xyz/testnet-explorer" target="_blank" rel="noopener">elysium.kinetiq.xyz/testnet-explorer</a></td></tr>
+          <tr><td>Gas token</td><td>HYPE</td><td>Test HYPE</td></tr>
+          <tr><td>Wrapped gas token</td><td class="mono">WHYPE 0xbA876237B0F021A6c6D852d6c26E107997cC5E81</td><td></td></tr>
+          <tr><td>Dollar token</td><td class="mono">USDC 0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p>Other chains are also called "Elysium" (chain IDs 1338 and 1339). They are not this one: check the chain ID before you add the network to a wallet. Look-alike USDC and WHYPE tokens exist too, so compare the address with Kinetiq's official contract list.</p>
+
+      <h2 id="wallet">Connect a wallet</h2>
+      <ol>
+        <li>Install a browser wallet such as MetaMask, Rabby or OKX Wallet.</li>
+        <li>Click <strong>Connect wallet</strong>. YOALS lists every wallet it finds in your browser.</li>
+        <li>Approve the connection. When you sign something, YOALS asks your wallet to add Elysium (chain 99901) if it is missing.</li>
+      </ol>
+      <p>YOALS never sees your private key. Your wallet signs each transaction after you approve it. Check, Wallet Scan and Launches need no wallet at all.</p>
+
+      <h2 id="check">Check</h2>
+      <p>Paste a token address on the <a href="check.html">Check page</a>. YOALS runs these checks in your browser against the public Elysium RPC. Nothing is signed or sent.</p>
+      <ul>
+        <li><strong>Simulated buy, sell and transfer.</strong> YOALS runs a real trade on a private copy of the chain (an <code>eth_call</code> with state overrides) through the token's deepest pool, including the launchpad's own hook. A failed sell means a possible honeypot.</li>
+        <li><strong>Taxes.</strong> The difference between tokens sent and tokens received, on buy, sell and transfer.</li>
+        <li><strong>Owner powers.</strong> YOALS reads the contract bytecode for mint, blacklist, tax-change, trading-switch and transaction-limit functions, and checks whether ownership was renounced.</li>
+        <li><strong>Upgradeability.</strong> EIP-1967 proxy slots, which let a team replace the code later.</li>
+        <li><strong>Supply.</strong> Share held by the owner and share burned.</li>
+        <li><strong>Liquidity.</strong> The deepest pool against HYPE, WHYPE or USDC, in dollars. HYPE is priced from the deepest HYPE/USDC pool on Uniswap v4.</li>
+        <li><strong>Holders and launch.</strong> The top wallets, wallets that bought in the first block (bundles) and the first 10 seconds (snipers), and how much they still hold, rebuilt from every transfer.</li>
+        <li><strong>Copycats.</strong> Tokens that reuse the ticker of USDC, WHYPE or HYPE are flagged, with the address of the real one.</li>
+      </ul>
+
+      <h3 id="launchpads">Launchpads</h3>
+      <p>On Elysium, a launchpad opens a Uniswap v4-style pool with its own hook for every new token. YOALS finds the pool from its <code>Initialize</code> event and trades through the hook, the same way a real buy would.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Launchpad</th><th>Where its pools live</th><th>How YOALS tests it</th></tr></thead>
+        <tbody>
+          <tr><td>Montra</td><td>Uniswap v4 PoolManager, with the Montra hook</td><td>The hook holds the liquidity itself (a bonding curve), so YOALS buys and sells in one simulated call and reports the round-trip cost</td></tr>
+          <tr><td>Ascend</td><td>Uniswap v4 PoolManager, with the Ascend hook</td><td>Buy and sell through the hook</td></tr>
+          <tr><td>Eleos</td><td>Eleos's own v4-style PoolManager, with the Eleos hook</td><td>Buy and sell through the hook</td></tr>
+          <tr><td>Plain pools</td><td>Uniswap v3 and v4</td><td>Buy and sell through the pool</td></tr>
+        </tbody>
+      </table></div>
+      <p>When a hook keeps the liquidity itself, YOALS cannot measure it in dollars. The check says so, and the result shows the round-trip cost instead.</p>
+
+      <h3 id="scoring">How scoring works</h3>
+      <p>Every token starts at 100. Each risk found removes points. The total gives the verdict:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Score</th><th>Verdict</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>80–100</td><td>Looks safe</td><td>No known red flags found</td></tr>
+          <tr><td>55–79</td><td>Be careful</td><td>Some risks; read the findings first</td></tr>
+          <tr><td>25–54</td><td>High risk</td><td>Serious risks found</td></tr>
+          <tr><td>0–24</td><td>Do not buy</td><td>For example, the sell simulation failed</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Finding</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Selling blocked (possible honeypot)</td><td>−100</td></tr>
+          <tr><td>Buying blocked, wallet transfers fail, or a copycat of USDC, WHYPE or HYPE</td><td>−40</td></tr>
+          <tr><td>Tax above 10% · pool with no active liquidity</td><td>−30</td></tr>
+          <tr><td>Owner can mint</td><td>−25</td></tr>
+          <tr><td>Owner can blacklist wallets · no pool found</td><td>−20</td></tr>
+          <tr><td>Upgradeable code · owner can change tax · owner can pause trading · very low liquidity · owner holds over 20%</td><td>−15 each</td></tr>
+          <tr><td>Tax between 2% and 10% · liquidity held by a launchpad hook · round trip over 25%</td><td>−10 each</td></tr>
+          <tr><td>Has an owner · low liquidity · owner holds 5–20% · owner can set wallet limits</td><td>−5 each</td></tr>
+        </tbody>
+      </table></div>
+      <p>If the sell could not be simulated, the score is capped at 70 (Be careful), except for well-known tokens such as USDC and WHYPE. A copycat of USDC, WHYPE or HYPE is capped at 40. If bundlers and snipers still hold over 30% together, the score is capped at 54 (High risk).</p>
+      <div class="callout">A good score is not a guarantee. Automated checks can miss risks. Treat the score as one input.</div>
+
+      <h2 id="scan">Wallet Scan</h2>
+      <p>Paste any wallet on <a href="scan.html">Wallet Scan</a>. YOALS reads the wallet's history straight from the Elysium RPC: every token that was ever sent to it, what it holds now, and every token approval it gave.</p>
+      <ul>
+        <li><strong>Tokens.</strong> Each token is scored with YOALS Check (without the holder breakdown). Copies of USDC, WHYPE and HYPE are flagged.</li>
+        <li><strong>Open approvals.</strong> Every approval that still lets a contract spend the wallet's tokens, riskiest first: approvals to a plain wallet, then to upgradeable or unlabelled contracts. Uniswap, Kinetiq and launchpad contracts are marked as known.</li>
+        <li><strong>Revoke.</strong> Connect the wallet that gave an approval to set it back to zero. It costs a small network fee in HYPE.</li>
+      </ul>
+
+      <h2 id="launches">Launches</h2>
+      <p><a href="launches.html">Launches</a> lists the newest tokens launched on Montra, Ascend and Eleos, read from the PoolManagers' <code>Initialize</code> events, with a quick YOALS check on each. Being new says nothing about safety: open the full scan before you buy.</p>
+
+      <h2 id="swap">Swap</h2>
+      <p><a href="swap.html">Swap</a> buys and sells Elysium tokens with HYPE or USDC through Uniswap's public contracts. YOALS only routes the order.</p>
+      <ul>
+        <li><strong>Check before every buy.</strong> If the test sell fails (a possible honeypot), the buy is blocked. If the score is below 55, you must tick a box to confirm.</li>
+        <li><strong>You sign.</strong> Every approval and swap is signed in your own wallet. YOALS never holds your funds.</li>
+        <li><strong>No YOALS fee.</strong></li>
+        <li><strong>Slippage protection.</strong> Choose 0.5%, 1% or 3%. If the price moves more than that before the trade lands, it is cancelled.</li>
+      </ul>
+
+      <h2 id="guard">Guard</h2>
+      <p>Guard is a smart-contract wallet for an AI agent. You (the owner) fund it and set the rules. The agent gets its own key and can only act inside those rules. Guard is live on Elysium mainnet: the factory is <span class="mono">0xd5697345Dc1da6A83042c3F9d7714E497E8fA5EA</span>, with its source verified on Sourcify. Create one on the <a href="guard.html">Guard page</a>.</p>
+      <ul>
+        <li><strong>Daily limit</strong> and <strong>per-trade limit</strong> for each token (or HYPE). The daily limit resets every UTC day.</li>
+        <li><strong>Approved recipients</strong>: the only addresses the agent can pay.</li>
+        <li><strong>Approved contracts</strong>: the only contracts the agent can call, such as a DEX router.</li>
+        <li><strong>Exact allowances</strong>: when the agent calls a router, Guard approves exactly the amount for that call, measures what was really spent, and resets the approval to zero.</li>
+        <li><strong>Withdrawals</strong> only go to the owner. <strong>Pause</strong> stops the agent instantly.</li>
+      </ul>
+
+      <h2 id="api">HTTP API</h2>
+      <p>The Check API returns the same result as the Check page, for Elysium mainnet.</p>
+      <pre><code>GET /api/check?token=0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65&amp;net=mainnet</code></pre>
+      <pre><code>{
+  "token": "0xb47c…0B65",
+  "name": "USDC",
+  "symbol": "USDC",
+  "network": "Elysium",
+  "score": 85,
+  "verdict": "Looks safe",
+  "safeToBuy": true,
+  "liquidityUsd": 98661,
+  "priceUsd": 0.998,
+  "launchpad": null,
+  "upgradeable": true,
+  "findings": [{ "level": "warn", "title": "Upgradeable contract", "detail": "…" }],
+  "checkedAt": "2026-11-30T12:00:00.000Z"
+}</code></pre>
+      <ul>
+        <li><code>net</code> is <code>mainnet</code> (Elysium, the default) or <code>testnet</code> (Elysium Testnet).</li>
+        <li><code>priceUsd</code> is the spot price from the token's deepest pool (or from the simulated buy, for a launchpad curve) at check time, and <code>marketCapUsd</code> is that price times the supply minus burned tokens.</li>
+        <li><code>launchpad</code> is <code>"Montra"</code>, <code>"Ascend"</code>, <code>"Eleos"</code> or <code>null</code>. <code>copycat</code> is set when the token copies USDC, WHYPE or HYPE.</li>
+        <li><code>safeToBuy</code> is true when the score is 55 or higher.</li>
+        <li>Limit: 20 checks per minute per IP. Over the limit you get HTTP 429 with a <code>Retry-After</code> header. Results are cached for 2 minutes.</li>
+      </ul>
+
+      <h2 id="mcp">MCP server</h2>
+      <p>Agents that support the Model Context Protocol can call YOALS directly. The server is stateless and speaks Streamable HTTP with JSON responses.</p>
+      <pre><code>{
+  "mcpServers": {
+    "yoals": { "type": "http", "url": "https://yoalsagent.com/mcp" }
+  }
+}</code></pre>
+      <p>Tool: <code>yoals_check_token</code> with <code>{ "token": "0x…", "network": "mainnet" }</code>. It returns a short text summary plus the full result as structured content. The same rate limit as the API applies.</p>
+
+      <h2 id="skill">Agent skill file</h2>
+      <p>Give your agent the <a href="skill.md" target="_blank" rel="noopener">YOALS skill file</a>. It tells the agent to check every token with YOALS before buying on Elysium, and to skip tokens where <code>safeToBuy</code> is false.</p>
+
+      <h2 id="contracts">Contracts</h2>
+      <p>All YOALS contracts are open source. Addresses are on the <a href="contracts.html">Contracts page</a>.</p>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>Guard is tested, fuzz-tested, scanned with Slither and Mythril, and its source is verified on Sourcify. Set limits that match what you are willing to let an agent spend.</li>
+        <li>Check simulates trades on Uniswap v3 and v4 pools and on Montra, Ascend and Eleos launchpad pools. Tokens that trade only somewhere else cannot be simulated yet.</li>
+        <li>Elysium's RPC returns at most 10,000 log entries per request. Tokens or wallets with a very long history take longer, and the holder breakdown is skipped when it would take too long.</li>
+        <li>Elysium's explorer has no public API, so Wallet Scan cannot show whether a contract's source is verified.</li>
+        <li>Elysium is a new chain (mainnet since 9 November 2026). Launchpads and pools change quickly; YOALS adds them as they appear.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>Does YOALS hold my funds?</h3>
+      <p>No. Check, Wallet Scan and Launches are read-only. Swaps go from your wallet to Uniswap. Guard funds sit in a public smart contract, and Guard withdrawals only go to the owner.</p>
+      <h3>Why did a token I know is fine get "Be careful"?</h3>
+      <p>Usually because the owner keeps powers such as minting or upgrades, or because the sell could not be simulated. Read the findings; they explain each point.</p>
+      <h3>Is there a YOALS token or airdrop?</h3>
+      <p>No. YOALS has no token, presale, airdrop or "whitelist" on Elysium. Anyone offering one is not us. Nothing here is investment advice.</p>
+    </article>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=6"></script>
+<script src="nav.js?v=5"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="journey.js?v=7"></script>
+</body>
+</html>

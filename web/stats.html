@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Stats</title>
+<meta name="description" content="Live YOALS numbers: checks run, launches on Elysium in the last hour, and Guard wallets.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS · See who bundled it before you buy">
+<meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta property="og:url" content="https://yoalsagent.com/stats.html">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: See who bundled it before you buy. Token checks and guarded wallets for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS · See who bundled it before you buy">
+<meta name="twitter:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+<style>
+/* Layout: grouped stat tiles per product; every number is read live from the chain */
+.grp{margin-top:32px}
+.grp h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px;min-width:0}
+.tile span{display:block;font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tile b{display:block;font:700 26px var(--f-mono);margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.upd{color:var(--ink-2);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">Stats</span>
+    <h1 style="margin-top:10px">YOALS in numbers</h1>
+    <p>Read live from Elysium every time you open this page. Nothing here is typed in by hand. Checks run is counted by YOALS's own server, since checks happen off-chain.</p>
+  </header>
+
+  <div class="grp">
+    <h2>Elysium <span class="status live">live</span></h2>
+    <div class="tiles">
+      <div class="tile"><span>Checks run</span><b id="c-total">—</b><small id="c-split">website, API and MCP</small></div>
+      <div class="tile"><span>Launches</span><b id="l-n">—</b><small id="l-span">new pools, last hour</small></div>
+      <div class="tile"><span>HYPE price</span><b id="h-px">—</b><small>deepest HYPE/USDC pool</small></div>
+      <div class="tile"><span>Guard wallets</span><b id="m-guards">—</b><small id="g-note">on Elysium</small></div>
+    </div>
+  </div>
+
+  <p class="upd" id="upd">Reading the chain…</p>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="rpc.js?v=10"></script>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=6"></script>
+<script src="nav.js?v=5"></script>
+<script src="probe-code.js?v=8"></script>
+<script src="check.js?v=20"></script>
+<script>
+(function(){
+  "use strict";
+  const { ethers } = window, $ = (id) => document.getElementById(id);
+  const n = (v, dp = 0) => Number(v).toLocaleString("en-US", { maximumFractionDigits: dp });
+  const set = (id, v) => ($(id).textContent = v);
+
+  const p = window.YoalsRPC.provider(99901), NET = window.YoalsCheck.NET.mainnet;
+  // New pools opened in about the last hour on the Uniswap v4 and Eleos PoolManagers (launches and plain pools).
+  async function launches() {
+    const latest = await p.getBlockNumber(), SPAN = 36000;
+    const topic = ethers.id("Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)");
+    const parts = await Promise.all(NET.v4.managers.map((m) => window.YoalsRPC.getLogsAdaptive(p, { address: m.address, topics: [topic] }, latest - SPAN, latest, 20)));
+    set("l-n", n(parts.reduce((a, x) => a + x.length, 0)));
+  }
+  async function hype() {
+    const v = await window.YoalsCheck.hypePriceUsd(p, NET);
+    set("h-px", v ? "$" + n(v, 2) : "—");
+  }
+  async function guards() {
+    const r = await fetch("deployments/elysium-mainnet.json", { cache: "no-store" });
+    const dep = r.ok ? await r.json() : null;
+    if (!dep || !dep.guardFactory) { set("m-guards", "—"); set("g-note", "being deployed to Elysium"); return; }
+    const f = new ethers.Contract(dep.guardFactory, ["function guardCount() view returns (uint256)"], p);
+    set("m-guards", n(await f.guardCount()));
+  }
+  async function checks() {
+    const r = await fetch("/api/count", { cache: "no-store" });
+    if (!r.ok) throw new Error("count " + r.status);
+    const c = await r.json();
+    set("c-total", n(c.total));
+    set("c-split", `website ${n(c.web)} · API ${n(c.api)} · MCP ${n(c.mcp)}`);
+  }
+
+  Promise.allSettled([checks(), launches(), hype(), guards()]).then((r) => {
+    const failed = r.filter((x) => x.status === "rejected").length;
+    set("upd", failed ? `Some numbers could not be read (${failed}). Refresh to try again.` : `Updated ${new Date().toLocaleTimeString()}.`);
+  });
+})();
+</script>
+</body>
+</html>

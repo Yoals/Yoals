@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS · The safety layer for onchain agents</title>
+<meta name="description" content="See who bundled a token before you buy it. YOALS exposes first-block bundles, launch snipers, the creator's other launches and the top holders, and simulates the buy and sell, for any token on Elysium, including Montra, Ascend and Eleos launches. Free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS · See who bundled it before you buy">
+<meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta property="og:url" content="https://yoalsagent.com/">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: See who bundled it before you buy. Token checks and guarded wallets for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS · See who bundled it before you buy">
+<meta name="twitter:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* YOALS landing: one full-screen 3D world (atlas.js) with a thin HUD. Nothing else on this page. */
+:root{--bg:#010408;--cyan:#22E4FF;--cyan-2:rgba(34,228,255,.62);--cyan-rule:rgba(34,228,255,.22);--mint:#3DFFB4;--ink:#E6FDFF;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;--sans:"Instrument Sans",-apple-system,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:var(--sans)}
+a{color:inherit}
+#atlas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.atlas-labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.door-tag{position:absolute;left:0;top:0;pointer-events:auto;display:grid;gap:2px;padding:6px 10px 7px;border:1px solid var(--cyan-2);
+  background:rgba(1,10,16,.78);color:var(--cyan);text-decoration:none;white-space:nowrap;font:700 12px/1.2 var(--mono);letter-spacing:.12em;
+  box-shadow:0 0 18px rgba(34,228,255,.18),inset 0 0 12px rgba(34,228,255,.08);transition:background .2s,box-shadow .2s,color .2s,opacity .25s}
+.door-tag span{font:500 10px var(--mono);letter-spacing:.06em;color:var(--cyan-2);text-transform:uppercase}
+.door-tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:var(--cyan-2)}
+.door-tag.on,.door-tag:hover,.door-tag:focus-visible{background:var(--cyan);color:#00131A;box-shadow:0 0 30px rgba(34,228,255,.65);outline:0}
+.door-tag.on span,.door-tag:hover span,.door-tag:focus-visible span{color:#003646}
+.hud-top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));
+  background:linear-gradient(rgba(1,4,8,.92),rgba(1,4,8,.55) 70%,rgba(1,4,8,0));border-bottom:1px solid var(--cyan-rule);font:500 11.5px var(--mono);letter-spacing:.08em;color:var(--cyan-2)}
+.hud-top .ver{color:var(--cyan);font-weight:600}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mark{width:38px;height:38px;border-radius:50%;background:#010408 url(mark.png?v=2) center/cover no-repeat;
+  box-shadow:0 0 0 1px var(--cyan),0 0 16px rgba(34,228,255,.5)}
+.brand b{display:block;font:800 19px/1 var(--sans);letter-spacing:.16em;color:var(--ink)}
+.brand b em{font-style:normal;color:var(--mint)}
+.brand small{display:block;margin-top:3px;font:500 10px var(--mono);letter-spacing:.08em;color:var(--cyan-2)}
+.hud-top .stat b{color:var(--ink);font-weight:600}
+.hud-top .live{margin-left:auto;display:inline-flex;align-items:center;gap:9px;color:var(--mint)}
+.hud-top .live i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:p 1.8s infinite}
+@keyframes p{50%{opacity:.35}}
+.hud-bot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
+  padding:14px max(20px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  background:linear-gradient(rgba(1,4,8,0),rgba(1,4,8,.85));font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--cyan-2);pointer-events:none}
+.hud-bot > *{pointer-events:auto}
+.hud-bot .legend p{margin:3px 0;display:flex;gap:8px;align-items:center}
+.hud-bot .legend i{color:var(--cyan);font-style:normal}
+.hud-bot .legend .m{color:var(--mint)}
+.intro{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);z-index:5;width:min(620px,calc(100% - 32px));text-align:center;pointer-events:none}
+.intro h1{margin:0 0 14px;font:600 clamp(17px,2.1vw,22px)/1.35 var(--sans);color:var(--ink);text-shadow:0 0 18px rgba(1,4,8,.9),0 0 2px rgba(1,4,8,.9)}
+.intro .go{pointer-events:auto;display:inline-block;padding:10px 20px;border:1px solid var(--cyan);background:var(--cyan);color:#00131A;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 24px rgba(34,228,255,.45)}
+.intro .go:hover,.intro .go:focus-visible{background:#E6FDFF;border-color:#E6FDFF;outline:0}
+.cue{font:700 12px var(--mono);letter-spacing:.24em;color:var(--cyan);text-align:center;text-shadow:0 0 12px rgba(34,228,255,.6);animation:p 2.4s infinite}
+.hud-bot .ctl{text-align:right}
+.hud-bot .ctl a{color:var(--cyan-2);text-decoration:none;margin-left:12px}
+.hud-bot .ctl a:hover{color:var(--cyan)}
+/* fallback: no WebGL (or an error) shows the doors as a list over the mark */
+.doors-list{position:fixed;inset:0;z-index:4;display:none;place-content:center;gap:10px;padding:110px 20px 90px;
+  background:url(mark.png?v=2) center 30%/220px no-repeat;grid-template-columns:repeat(2,minmax(0,220px))}
+.no-atlas .doors-list{display:grid}
+.no-atlas .atlas-labels,.no-atlas #atlas{display:none}
+.doors-list a{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--cyan-2);background:rgba(1,10,16,.85);color:var(--cyan);text-decoration:none;font:700 13px var(--mono);letter-spacing:.12em}
+.doors-list a span{font:500 10.5px var(--mono);color:var(--cyan-2);letter-spacing:.05em}
+.sr{position:absolute;left:-9999px}
+.entering #atlas{transition:filter .38s,transform .38s;filter:brightness(2.2) blur(2px);transform:scale(1.04)}
+@media (max-width:760px){
+  .hud-top{gap:6px 16px;font-size:10px}
+  .hud-top .ver,.hud-top .net{display:none}
+  .hud-top .live{margin-left:0}
+  .brand small{max-width:52vw;white-space:normal}
+  .hud-bot .legend,.hud-bot .ctl .hint{display:none}
+  .hud-bot{justify-content:center}
+  .cue{width:100%}
+  .door-tag{padding:5px 8px 6px;font-size:10.5px}
+  .door-tag span{display:none}
+  .intro{bottom:auto;top:96px}
+  .intro h1{font-size:17px;margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.hud-top .live i,.cue{animation:none}.entering #atlas{transition:none}}
+</style>
+</head>
+<body>
+<h1 class="sr">YOALS: the safety layer for onchain agents on Elysium</h1>
+<canvas id="atlas" aria-hidden="true"></canvas>
+<nav class="atlas-labels" id="atlas-labels" aria-label="Enter YOALS"></nav>
+
+<header class="hud-top">
+  <a class="brand" href="index.html" aria-label="YOALS home"><span class="mark" aria-hidden="true"></span><b>YOALS</b></a>
+</header>
+
+<nav class="doors-list" aria-label="YOALS tools">
+  <a href="check.html">CHECK<span>Token scanner</span></a>
+  <a href="scan.html">WALLET SCAN<span>Tokens &amp; approvals</span></a>
+  <a href="launches.html">LAUNCHES<span>New on Elysium</span></a>
+  <a href="swap.html">SWAP<span>Checked before you buy</span></a>
+  <a href="guard.html">GUARD<span>Agent wallets</span></a>
+  <a href="token.html">$YOALS<span>The YOALS token</span></a>
+  <a href="docs.html">DOCS<span>API · MCP · skill</span></a>
+  <a href="stats.html">STATS<span>Live numbers</span></a>
+  <a href="contracts.html">CONTRACTS<span>Verified code</span></a>
+</nav>
+
+<section class="intro" aria-label="What YOALS does">
+  <h1>Token safety checks and guarded wallets for AI agents on Elysium.</h1>
+  <a class="go" href="check.html">Check a token →</a>
+</section>
+
+<footer class="hud-bot">
+  <div class="legend">
+    <p><i>▲</i>TOWER = A YOALS TOOL · CLICK TO ENTER</p>
+    <p><i class="m">✦</i>CORE = THE YOALS CHECK ENGINE</p>
+    <p><i>✋</i>THE HAND = YOALS HOLDS ELYSIUM STEADY</p>
+  </div>
+  <div class="cue">[ CLICK A TOWER TO ENTER ]</div>
+  <div class="ctl">
+    <p class="hint">DRAG = ORBIT · RIGHT DRAG = MOVE · SCROLL = ZOOM</p>
+    <p><a href="terms.html">TERMS</a><a href="privacy.html">PRIVACY</a><a href="https://github.com/Yoals/Yoals" target="_blank" rel="noopener">GITHUB ↗</a></p>
+  </div>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="atlas.js?v=7"></script>
+</body>
+</html>

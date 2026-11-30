@@ -1,0 +1,10 @@
+{
+  "network": "testnet",
+  "chain": "Elysium Testnet",
+  "chainId": 99801,
+  "asset": null,
+  "assetSymbol": "USDC",
+  "assetDecimals": 6,
+  "guardFactory": null,
+  "guardStartBlock": null
+}

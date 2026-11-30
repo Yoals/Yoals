@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /.netlify/
+Disallow: /s
+Disallow: /bot-setup.html
+
+Sitemap: https://yoalsagent.com/sitemap.xml

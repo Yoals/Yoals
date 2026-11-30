@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Privacy</title>
+<meta name="description" content="What data YOALS collects (very little), why, and what third parties see when you use it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS · See who bundled it before you buy">
+<meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta property="og:url" content="https://yoalsagent.com/privacy.html">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: See who bundled it before you buy. Token checks and guarded wallets for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS · See who bundled it before you buy">
+<meta name="twitter:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">Legal</span>
+    <h1 style="margin-top:10px">Privacy</h1>
+    <p>Last updated 23 November 2026.</p>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="toc" aria-label="On this page">
+      <a href="#short">The short version</a>
+      <a href="#collect">What we collect</a>
+      <a href="#device">Stored on your device</a>
+      <a href="#chain">The blockchain is public</a>
+      <a href="#third">Third parties</a>
+      <a href="#api">API and MCP</a>
+      <a href="#rights">Your choices</a>
+      <a href="#changes">Changes</a>
+    </aside>
+
+    <article class="prose">
+      <h2 id="short">The short version</h2>
+      <ul>
+        <li>No accounts, no sign-up, no email collection.</li>
+        <li>No analytics, advertising or tracking cookies.</li>
+        <li>YOALS never receives your private key or seed phrase.</li>
+        <li>Your wallet address and transactions are public on Elysium, like every blockchain.</li>
+      </ul>
+
+      <h2 id="collect">What we collect</h2>
+      <p>The YOALS website is a static site. Almost everything (Check, Wallet Scan, Launches, Swap, Guard) runs in your browser and talks directly to the public Elysium RPC.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Data</th><th>When</th><th>Why</th><th>Kept for</th></tr></thead>
+        <tbody>
+          <tr><td>IP address and request details</td><td>When you load the website</td><td>Standard web server logs at our host, Netlify</td><td>As set by Netlify</td></tr>
+          <tr><td>IP address</td><td>When you call the Check API or MCP server</td><td>Rate limiting (20 checks per minute)</td><td>About one minute</td></tr>
+          <tr><td>A running count of checks</td><td>When a check finishes on the website, the API or the MCP server</td><td>The "checks run" number on the Stats page</td><td>Only the total is kept; no token, IP address or wallet is stored with it</td></tr>
+          <tr><td>Token address you checked and its result</td><td>When you call the Check API or MCP server</td><td>A short cache so repeat checks are fast</td><td>About two minutes</td></tr>
+        </tbody>
+      </table></div>
+      <p>We do not sell or share this data, and we do not combine it with your wallet address.</p>
+
+      <h2 id="device">Stored on your device</h2>
+      <p>YOALS saves two small preferences in your browser's local storage: which wallet you connected last (so it can reconnect) and which network you picked on the Guard page, plus quick-check results on the Launches page for 30 minutes. Nothing else. Clearing your browser data removes them.</p>
+
+      <h2 id="chain">The blockchain is public</h2>
+      <p>When you connect a wallet and send a transaction, your wallet address, the transaction and its amounts are recorded permanently on the chain (Elysium). Anyone can see them, and YOALS pages such as the onchain ledger display them. This is how public blockchains work and cannot be undone.</p>
+
+      <h2 id="third">Third parties</h2>
+      <p>Your browser connects to these services when you use YOALS. Each has its own privacy policy.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Service</th><th>What it receives</th></tr></thead>
+        <tbody>
+          <tr><td>Netlify (hosting)</td><td>Website requests, API and MCP requests</td></tr>
+          <tr><td>Elysium RPC (Kinetiq, run by Conduit)</td><td>Read requests and signed transactions from your browser, including the wallet address you scan on Wallet Scan</td></tr>
+          <tr><td>Google Fonts</td><td>Font requests</td></tr>
+          <tr><td>jsDelivr (CDN)</td><td>A request for the ethers.js library</td></tr>
+          <tr><td>Your wallet (for example MetaMask)</td><td>Connection and signing requests you approve</td></tr>
+          <tr><td>IPFS gateways (Pinata, ipfs.io, dweb.link, w3s.link)</td><td>A request for a token's logo image, when you check a token whose creator stored one</td></tr>
+          <tr><td>DexScreener</td><td>The token address you check, to look up its logo when the token has none on-chain</td></tr>
+          <tr><td>Elysium explorer (elysium.kinetiq.xyz)</td><td>Only if you click an explorer link</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="api">API and MCP</h2>
+      <p>If you connect an AI agent to the YOALS API or MCP server, the agent sends us the token address it wants checked. We do not receive your prompts, conversations or wallet keys.</p>
+
+      <h2 id="rights">Your choices</h2>
+      <p>You can use the Check page without connecting a wallet. You can disconnect your wallet at any time from the YOALS pages or from your wallet's settings. Data written to the blockchain cannot be deleted by anyone.</p>
+
+      <h2 id="changes">Changes</h2>
+      <p>If we add anything that collects more data, we will update this page first. The date at the top shows the latest version.</p>
+
+      <div class="callout">This policy describes how YOALS works today. It is not legal advice; have it reviewed for the rules in your country before launching with real users.</div>
+    </article>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=6"></script>
+<script src="nav.js?v=5"></script>
+</body>
+</html>

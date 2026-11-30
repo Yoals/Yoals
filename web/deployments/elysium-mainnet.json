@@ -1,0 +1,10 @@
+{
+  "network": "mainnet",
+  "chain": "Elysium",
+  "chainId": 99901,
+  "asset": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+  "assetSymbol": "USDC",
+  "assetDecimals": 6,
+  "guardFactory": "0xd5697345Dc1da6A83042c3F9d7714E497E8fA5EA",
+  "guardStartBlock": 13256440
+}

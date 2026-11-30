@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Wallet Scan</title>
+<meta name="description" content="Paste a wallet address on Elysium: YOALS checks every token it holds and lists every token approval that is still open, with a button to revoke it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS Wallet Scan · Every token and every open approval">
+<meta property="og:description" content="Check every token in an Elysium wallet at once, and find the approvals that still let a contract spend your tokens.">
+<meta property="og:url" content="https://yoalsagent.com/scan">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: token checks and guarded wallets for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS Wallet Scan · Every token and every open approval">
+<meta name="twitter:description" content="Check every token in an Elysium wallet at once, and find the approvals that still let a contract spend your tokens.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+<style>
+/* Wallet Scan: an address form, four summary tiles, the open approvals (riskiest first), then every token
+   the wallet holds with its YOALS score. Everything is read from the Elysium RPC: no explorer, no indexer. */
+.form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.form input{flex:1 1 340px;min-width:0;font:500 15px var(--f-mono);padding:13px 16px;border-radius:10px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+.form input:focus{outline:none;border-color:var(--accent)}
+.form .btn{flex:0 0 auto}
+.err{margin-top:12px;color:var(--bad);font-size:14.5px}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 12.5px var(--f-mono);color:var(--ink-2);margin-top:16px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lp 1.6s ease-in-out infinite}
+.status.done i{animation:none;background:var(--safe)}
+@keyframes lp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.status i{animation:none}}
+.who{margin-top:18px;font:500 13px var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere}
+.who b{color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:820px){.sum{grid-template-columns:1fr 1fr}}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;min-width:0}
+.tile span{display:block;font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tile b{display:block;font:700 24px var(--f-mono);margin-top:6px;font-variant-numeric:tabular-nums}
+.tile.bad b{color:var(--bad)} .tile.warn b{color:var(--warn)}
+h2.sub{font-size:20px;font-weight:700;margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+h2.sub small{font:500 12.5px var(--f-mono);color:var(--ink-2)}
+.list{margin-top:12px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--surface)}
+.row{display:grid;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--rule)}
+.row:first-child{border-top:none}
+.row>*{min-width:0}
+.row.head{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:12px;padding-bottom:12px}
+.ap{grid-template-columns:minmax(100px,.9fr) minmax(200px,2fr) minmax(110px,1fr) 118px 110px}
+.name.c-sp small{white-space:normal;line-height:1.4}
+.c-when small{white-space:nowrap}
+.more{display:block;width:100%;padding:12px;border:0;border-top:1px solid var(--rule);background:transparent;color:var(--accent);font:600 13.5px var(--f-body);cursor:pointer}
+.tk{grid-template-columns:minmax(150px,1.5fr) minmax(110px,1fr) 128px minmax(170px,2fr) 96px}
+.row.bad{background:linear-gradient(90deg,rgba(255,122,107,.07),transparent 60%)}
+.row.warn{background:linear-gradient(90deg,rgba(140,155,255,.05),transparent 60%)}
+.name b{display:block;font:600 16px var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name small,.cell small{display:block;font:500 12px var(--f-mono);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name a,.cell a{color:inherit}
+.tag{display:inline-block;margin-left:6px;font:600 10.5px var(--f-mono);letter-spacing:.06em;padding:2px 6px;border-radius:5px;vertical-align:2px;text-transform:uppercase}
+.tag.bad{background:var(--bad-soft,rgba(255,122,107,.14));color:var(--bad)}
+.tag.warn{background:rgba(140,155,255,.14);color:var(--warn)}
+.tag.ok{background:rgba(134,224,160,.12);color:var(--safe)}
+.tag.own{background:var(--accent);color:var(--paper)}
+.num{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.num small{display:block;font-size:11.5px;color:var(--ink-2)}
+.unl{color:var(--bad)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--f-mono);padding:6px 10px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap}
+.pill.safe{color:var(--safe);border-color:rgba(134,224,160,.4)}
+.pill.careful{color:var(--warn);border-color:rgba(140,155,255,.45)}
+.pill.risky,.pill.danger{color:var(--bad);border-color:rgba(255,122,107,.45)}
+.pill.wait{color:var(--ink-2)}
+.why{font:500 13px var(--f-body);line-height:1.35;color:var(--ink-2)}
+.why b{color:var(--ink);font-weight:600}
+.act{display:flex;justify-content:flex-end}
+.act a,.act button{display:inline-flex;justify-content:center;width:100%;padding:8px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;font:600 13px var(--f-body);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.act a:hover,.act button:hover{border-color:var(--accent);color:var(--accent)}
+.act button.rv{border-color:rgba(255,122,107,.5);color:var(--bad)}
+.act button.rv:hover{background:rgba(255,122,107,.1);color:var(--bad)}
+.act button:disabled{opacity:.5;cursor:not-allowed}
+.empty{padding:26px 16px;text-align:center;color:var(--ink-2)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.note{color:var(--ink-2);font-size:13.5px;margin-top:14px;max-width:84ch}
+.note b{color:var(--ink)}
+.msg{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.msg.ok{color:var(--safe)} .msg.bad{color:var(--bad)}
+@media (max-width:900px){
+  .row.head{display:none}
+  .ap{grid-template-columns:1fr 1fr;grid-template-areas:"tok act" "sp sp" "amt when"}
+  .ap .c-tok{grid-area:tok}.ap .c-sp{grid-area:sp}.ap .c-amt{grid-area:amt}.ap .c-when{grid-area:when}.ap .act{grid-area:act}
+  .tk{grid-template-columns:1fr 96px;grid-template-areas:"tok act" "bal score" "why why"}
+  .tk .c-tok{grid-area:tok}.tk .c-bal{grid-area:bal}.tk .c-score{grid-area:score;justify-self:end}.tk .c-why{grid-area:why}.tk .act{grid-area:act}
+}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html" aria-current="page">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<!-- The 3D journey (journey.js): the hand holding the world, with this page's story in four chapters. -->
+<section class="journey" id="journey" data-page="scan" aria-label="How YOALS Wallet Scan works"></section>
+
+<main class="wrap">
+  <header id="app" class="page-head">
+    <span class="eyebrow">Wallet Scan · Elysium</span>
+    <h1 style="margin-top:10px">What is in your wallet, and who can still spend it?</h1>
+    <p>Paste any wallet address. YOALS checks every token it holds and lists every token approval that is still open, riskiest first. Reading is free and needs no wallet. To revoke an approval, connect the wallet that gave it.</p>
+  </header>
+
+  <form class="form" id="form" autocomplete="off">
+    <input id="addr" name="addr" placeholder="0x… wallet address" spellcheck="false" aria-label="Wallet address">
+    <button class="btn primary" type="submit" id="go">Scan wallet</button>
+    <button class="btn" type="button" id="mine">Use my wallet</button>
+  </form>
+  <div class="err" id="err" hidden></div>
+
+  <section id="out" hidden>
+    <div class="who" id="who"></div>
+    <div class="status" id="status"><i></i><span id="status-t">Reading the wallet…</span></div>
+
+    <div class="sum">
+      <div class="tile"><span>Tokens held</span><b id="s-tok">—</b></div>
+      <div class="tile bad"><span>High risk</span><b id="s-risk">—</b></div>
+      <div class="tile warn"><span>Open approvals</span><b id="s-ap">—</b></div>
+      <div class="tile bad"><span>Unlimited</span><b id="s-unl">—</b></div>
+    </div>
+
+    <h2 class="sub">Open approvals <small id="ap-note"></small></h2>
+    <div class="list" id="aps" aria-live="polite"><div class="empty">Reading approvals…</div></div>
+    <div class="msg" id="rv-msg" hidden></div>
+
+    <h2 class="sub">Tokens <small id="tk-note"></small></h2>
+    <div class="list" id="tks" aria-live="polite"><div class="empty">Reading tokens…</div></div>
+    <div class="tools">
+      <button class="btn sm" type="button" id="check-rest" hidden>Check the rest</button>
+      <button class="btn sm" type="button" id="share">Copy link to this scan</button>
+    </div>
+
+    <p class="note"><b>How to read this.</b> An approval lets a contract move that token out of your wallet, up to the amount shown, at any time, without asking again. Most swaps need one, but an old unlimited approval stays open after the trade. Approvals to a plain wallet instead of a contract, or to code nobody can read, are how most approval scams work. If you do not recognise a spender, revoke it: revoking only sets the approval back to zero and costs a small network fee.</p>
+    <p class="note"><b>Where the data comes from.</b> Everything is read from the public Elysium RPC, straight from your browser: the tokens that were ever sent to the wallet, its balances, every approval it gave and what is still approved now. No explorer or indexer sees the address you scan. Dollar values appear once a token's price is known (USDC, WHYPE, and each token after its check). Spenders marked "known" are Uniswap, Kinetiq and launchpad contracts from their official lists. Each token score is a full YOALS Check without the holder breakdown; open the full scan for bundles, snipers and top holders. Mainnet only. ERC-20 tokens only: NFT approvals are not listed. Not investment advice.</p>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="rpc.js?v=10"></script>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=6"></script>
+<script src="nav.js?v=5"></script>
+<script src="wallet.js?v=2"></script>
+<script src="probe-code.js?v=8"></script>
+<script src="check-holders.js?v=4"></script>
+<script src="check.js?v=20"></script>
+<script src="wallet-scan.js?v=6"></script>
+<script>
+(function () {
+  "use strict";
+  const { ethers } = window, S = window.YoalsWalletScan, W = window.YoalsWallet, $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+  const usd = (v) => v == null ? "—" : v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : v >= 1 ? "$" + v.toFixed(2) : v > 0 ? "<$1" : "$0";
+  const amt = (v) => v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(1) + "K" : v >= 1 ? v.toFixed(2) : v > 0 ? v.toPrecision(2) : "0";
+  const ago = (ms) => { const d = (Date.now() - ms) / 86400000; return d < 1 ? "today" : d < 2 ? "yesterday" : d < 60 ? Math.round(d) + " days ago" : Math.round(d / 30) + " months ago"; };
+  const own = ""; // YOALS has no token on Elysium, so no row is marked as "our token"
+  const EX = S.EXPLORER;
+  const AUTO_CHECKS = 12; // tokens checked automatically, largest value first; the rest on request
+  const PARALLEL = 3;
+  // Airdropped fakes often reuse the ticker of a real token. The real ones on Elysium mainnet (Kinetiq's list):
+  const REAL = { USDC: "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65", WHYPE: "0xbA876237B0F021A6c6D852d6c26E107997cC5E81", HYPE: "0xbA876237B0F021A6c6D852d6c26E107997cC5E81" };
+  const fakeOf = (t) => { const r = REAL[String(t.symbol || "").toUpperCase()]; return r && r.toLowerCase() !== t.address.toLowerCase() ? { symbol: String(t.symbol).toUpperCase(), real: r } : null; };
+
+  let run = 0; // bumps on every new scan, so late results from an old scan are dropped
+  let st = null;
+
+  function setStatus(t, done) { $("status-t").textContent = t; $("status").classList.toggle("done", !!done); }
+  function showErr(t) { $("err").textContent = t; $("err").hidden = !t; }
+
+  // ---------- approvals
+  function apRisk(a) {
+    const s = a.sp;
+    if (!s) return { cls: "", tag: "" , why: "Reading the spender…" };
+    if (s.isContract === false) return { cls: "bad", tag: '<span class="tag bad">a wallet</span>', why: "This is a plain wallet, not a contract. Approvals to wallets are how most approval scams work." };
+    const up = s.proxy ? '<span class="tag warn">upgradeable</span>' : "";
+    const upWhy = s.proxy ? " Its code can be replaced later." : "";
+    if (s.isContract && s.verified === false) return { cls: "warn", tag: '<span class="tag warn">unverified</span>' + up, why: "Contract code nobody can read on the explorer." + upWhy };
+    if (s.known) return { cls: "", tag: '<span class="tag ok">known</span>' + up, why: upWhy.trim() };
+    if (s.isContract) return { cls: "", tag: up, why: ("An unlabelled contract: check that you know what it is." + upWhy).trim() };
+    return { cls: "", tag: up, why: upWhy.trim() };
+  }
+  // Riskiest first: flagged or wallet spenders, then unverified; within each, approvals on tokens still held,
+  // then unlimited ones.
+  const rank = (a) => { const r = apRisk(a).cls; return (r === "bad" ? 0 : r === "warn" ? 4 : 8) + (a.balance > 0n ? 0 : 2) + (a.unlimited ? 0 : 1); };
+
+  function drawApprovals() {
+    if (!st.aps) return;
+    const list = st.aps.list.slice().sort((x, y) => rank(x) - rank(y) || y.lastBlock - x.lastBlock);
+    $("s-ap").textContent = String(list.length);
+    $("s-unl").textContent = String(list.filter((a) => a.unlimited).length);
+    $("ap-note").textContent = st.aps.fromChain
+      ? `read from the chain for the tokens held${st.aps.complete ? "" : " · partial"}`
+      : st.aps.complete ? `${st.aps.scanned.toLocaleString("en-US")} approval events read` : `first ${st.aps.scanned.toLocaleString("en-US")} approval events read`;
+    if (!list.length) { $("aps").innerHTML = '<div class="empty">No open token approvals. Nothing can spend this wallet\'s tokens without asking.</div>'; return; }
+    const mine = W.account && W.account.toLowerCase() === st.address.toLowerCase();
+    const shown = st.apsAll ? list : list.slice(0, 25);
+    const more = list.length > shown.length ? `<button type="button" class="more" id="ap-more">Show all ${list.length} approvals</button>` : "";
+    $("aps").innerHTML = '<div class="row ap head"><span>Token</span><span>Spender</span><span>Can spend</span><span>Approved</span><span></span></div>' + shown.map((a) => {
+      const r = apRisk(a);
+      const name = a.sp && a.sp.name ? esc(a.sp.name) : short(a.spender);
+      const can = a.unlimited ? '<span class="unl">Unlimited</span>' : amt(Number(ethers.formatUnits(a.allowance, a.decimals))) + " " + esc(a.symbol);
+      const bal = a.balance > 0n ? `you hold ${amt(Number(ethers.formatUnits(a.balance, a.decimals)))}` : "you hold none now";
+      const btn = mine
+        ? `<button type="button" class="rv" data-token="${a.token}" data-spender="${a.spender}" data-sym="${esc(a.symbol)}">Revoke</button>`
+        : `<button type="button" class="rv-connect" title="Connect the wallet that gave this approval">Revoke</button>`;
+      return `<div class="row ap ${r.cls}">
+        <div class="name c-tok"><b>${esc(a.symbol)}${a.token.toLowerCase() === own ? '<span class="tag own">our token</span>' : ""}</b><small><a href="${EX}/token/${a.token}" target="_blank" rel="noopener">${short(a.token)} ↗</a></small></div>
+        <div class="name c-sp"><b>${name}${r.tag}</b><small><a href="${EX}/address/${a.spender}" target="_blank" rel="noopener">${short(a.spender)} ↗</a>${r.why ? " · " + esc(r.why) : ""}</small></div>
+        <div class="num c-amt">${can}<small>${bal}</small></div>
+        <div class="num c-when"><a href="${EX}/tx/${a.tx}" target="_blank" rel="noopener" style="color:inherit">${a.lastTime ? ago(a.lastTime) : "view tx"}</a><small>#${a.lastBlock.toLocaleString("en-US")}</small></div>
+        <div class="act">${btn}</div>
+      </div>`;
+    }).join("") + more;
+  }
+
+  // ---------- tokens
+  function topWhy(res) {
+    const f = res.findings.find((x) => x.level === "bad") || res.findings.find((x) => x.level === "warn");
+    return f ? `<b>${esc(f.title)}</b>` : "No red flags or warnings";
+  }
+  function drawTokens() {
+    if (!st.tokens) return;
+    const list = st.tokens.list;
+    $("s-tok").textContent = String(list.length) + (st.tokens.truncated ? "+" : "");
+    const risky = list.filter((t) => fakeOf(t) || t.flagged || (t.res && t.res.score < 55)).length;
+    $("s-risk").textContent = String(risky);
+    const done = list.filter((t) => t.res || t.err).length;
+    $("tk-note").textContent = list.length ? `${done} of ${list.length} checked` : "";
+    $("check-rest").hidden = !list.some((t) => !t.res && !t.err && !t.busy && !t.queued);
+    if (!list.length) { $("tks").innerHTML = '<div class="empty">This wallet holds no ERC-20 tokens on Elysium mainnet.</div>'; return; }
+    $("tks").innerHTML = '<div class="row tk head"><span>Token</span><span>Balance</span><span>YOALS score</span><span>Top finding</span><span></span></div>' + list.map((t, i) => {
+      const res = t.res;
+      const fake = fakeOf(t);
+      const cls = fake || t.flagged ? "bad" : res ? (res.score < 55 ? "bad" : res.score < 80 ? "warn" : "") : "";
+      const pill = res ? `<span class="pill ${res.verdict.key}">${res.score} · ${esc(res.verdict.text)}</span>`
+        : t.err ? '<span class="pill wait">Not checked</span>'
+        : t.busy ? '<span class="pill wait">Checking…</span>'
+        : t.queued ? '<span class="pill wait">Queued</span>'
+        : `<button type="button" class="pill wait" data-check="${i}" style="cursor:pointer;background:transparent">Check</button>`;
+      const why = fake ? `<b>Not the real ${fake.symbol}.</b> It copies the ticker. The real ${fake.symbol} is ${short(fake.real)}. Do not try to sell or approve it.`
+        : res ? topWhy(res) : t.err ? esc(t.err) : t.flagged ? '<b>Blockscout flags this token</b>' : "";
+      return `<div class="row tk ${cls}">
+        <div class="name c-tok"><b>${esc(t.symbol)}${t.address.toLowerCase() === own ? '<span class="tag own">our token</span>' : ""}${fake ? '<span class="tag bad">fake ' + fake.symbol + "</span>" : ""}${t.flagged ? '<span class="tag bad">' + esc(t.flagged) + "</span>" : ""}</b><small>${esc(t.name)} · ${short(t.address)}</small></div>
+        <div class="num c-bal">${amt(t.amount)}<small>${usd(t.usd)}</small></div>
+        <div class="c-score">${pill}</div>
+        <div class="why c-why">${why}</div>
+        <div class="act"><a href="check.html?token=${t.address}">Full scan</a></div>
+      </div>`;
+    }).join("");
+  }
+
+  // Runs YOALS Check on queued tokens, a couple at a time.
+  let workers = 0;
+  function pump(myRun) {
+    while (workers < PARALLEL) {
+      const t = st.tokens.list.find((x) => x.queued && !x.busy);
+      if (!t) break;
+      t.busy = true; workers++;
+      drawTokens();
+      window.YoalsCheck.check("mainnet", t.address, () => {}, { holders: false })
+        .then((res) => {
+          if (myRun !== run) return;
+          t.res = res;
+          if (res.info.priceUsd && t.usd == null) t.usd = res.info.priceUsd * t.amount;
+        })
+        .catch((e) => { if (myRun === run) t.err = (e && e.message || "Check failed").slice(0, 90); })
+        .finally(() => {
+          workers--;
+          if (myRun !== run) return;
+          t.busy = false; t.queued = false;
+          drawTokens(); progress();
+          pump(myRun);
+        });
+    }
+  }
+  function queue(list) { list.forEach((t) => { if (!t.res && !t.err) t.queued = true; }); drawTokens(); pump(run); }
+
+  function progress() {
+    const tk = st.tokens ? st.tokens.list : [];
+    const busy = tk.some((t) => t.queued || t.busy);
+    const reading = !st.tokens || !st.aps || st.readingSpenders;
+    if (st.failed && !reading && !busy) return setStatus(st.failed, true);
+    if (reading) return setStatus("Reading the wallet from Elysium…");
+    if (busy) return setStatus(`Checking tokens… ${tk.filter((t) => t.res || t.err).length} of ${tk.filter((t) => t.res || t.err || t.queued || t.busy).length}`);
+    setStatus(`Scan finished at ${new Date().toLocaleTimeString()}`, true);
+  }
+
+  async function scan(address) {
+    const myRun = ++run;
+    workers = 0;
+    st = { address, tokens: null, aps: null, readingSpenders: true, failed: null };
+    $("out").hidden = false;
+    $("rv-msg").hidden = true;
+    ["s-tok", "s-risk", "s-ap", "s-unl"].forEach((id) => ($(id).textContent = "—"));
+    $("ap-note").textContent = ""; $("tk-note").textContent = "";
+    $("aps").innerHTML = '<div class="empty">Reading approvals…</div>';
+    $("tks").innerHTML = '<div class="empty">Reading tokens…</div>';
+    $("who").innerHTML = `Wallet <b>${esc(address)}</b> · <a href="${EX}/address/${address}" target="_blank" rel="noopener">explorer ↗</a>`;
+    progress();
+    try { history.replaceState(null, "", "?address=" + address); } catch (_) {}
+
+    // Contracts can hold tokens too, but say so: the scan is meant for wallets.
+    window.YoalsRPC.provider(99901).getCode(address).then((c) => {
+      if (myRun === run && c !== "0x") $("who").insertAdjacentHTML("beforeend", ' · <span style="color:var(--warn)">this address is a contract, not a wallet</span>');
+    }).catch(() => {});
+
+    // USDC is $1 and WHYPE is priced from the HYPE/USDC pool, so those two show a dollar value at once.
+    const net = window.YoalsCheck.NET.mainnet;
+    const hype = await window.YoalsCheck.hypePriceUsd(window.YoalsRPC.provider(99901), net).catch(() => null);
+    const prices = { [net.quotes.USDC.toLowerCase()]: 1 };
+    if (hype) prices[net.quotes.WHYPE.toLowerCase()] = hype;
+    const tokP = S.tokens(address, { prices }).then((r) => {
+      if (myRun !== run) return;
+      st.tokens = r; drawTokens(); progress();
+      queue(r.list.slice(0, AUTO_CHECKS));
+    }).catch((e) => {
+      if (myRun !== run) return;
+      st.tokens = { list: [], truncated: false };
+      st.failed = "Could not read the token list from the Elysium RPC right now. Try again in a minute.";
+      $("tks").innerHTML = `<div class="empty">${esc(st.failed)}</div>`;
+    });
+
+    try {
+      await tokP;
+      const aps = await S.approvals(address, st.tokens ? st.tokens.list : []);
+      if (myRun !== run) return;
+      st.aps = aps; drawApprovals(); progress();
+      // Look up each spender once, a few at a time.
+      const spenders = [...new Set(aps.list.map((a) => a.spender))];
+      const info = new Map();
+      for (let i = 0; i < spenders.length; i += 4) {
+        const part = spenders.slice(i, i + 4);
+        const got = await Promise.all(part.map((s) => S.spender(s)));
+        if (myRun !== run) return;
+        part.forEach((s, k) => info.set(s, got[k]));
+        aps.list.forEach((a) => { if (info.has(a.spender)) a.sp = info.get(a.spender); });
+        drawApprovals();
+      }
+    } catch (e) {
+      if (myRun !== run) return;
+      st.aps = st.aps || { list: [], complete: false, scanned: 0 };
+      st.failed = "Could not read the approvals right now. Try again in a minute.";
+      $("aps").innerHTML = `<div class="empty">${esc(st.failed)}</div>`;
+    }
+    st.readingSpenders = false;
+    progress();
+  }
+
+  function start(raw) {
+    showErr("");
+    let a;
+    try { a = ethers.getAddress(String(raw || "").trim()); }
+    catch (_) { return showErr("That is not a valid address. It should start with 0x and have 42 characters."); }
+    $("addr").value = a;
+    scan(a);
+  }
+
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); start($("addr").value); });
+  $("mine").addEventListener("click", async () => {
+    if (!W.account) await W.open();
+    if (W.account) start(W.account);
+  });
+  $("check-rest").addEventListener("click", () => { if (st && st.tokens) queue(st.tokens.list); });
+  $("share").addEventListener("click", async () => {
+    if (!st) return;
+    const url = location.origin + "/scan?address=" + st.address;
+    try { await navigator.clipboard.writeText(url); $("share").textContent = "Link copied"; }
+    catch (_) { prompt("Copy this link:", url); }
+    setTimeout(() => ($("share").textContent = "Copy link to this scan"), 2000);
+  });
+  $("tks").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-check]");
+    if (b && st && st.tokens) queue([st.tokens.list[Number(b.dataset.check)]]);
+  });
+
+  // ---------- revoke
+  async function ensureMainnet(prov) {
+    const hex = "0x1863d"; // 99901, Elysium mainnet
+    if (String(await prov.request({ method: "eth_chainId" })).toLowerCase() === hex) return;
+    try { await prov.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+    catch (e) {
+      const code = e?.code ?? e?.data?.originalError?.code;
+      if (code !== 4902 && !/unrecognized|not added|unknown chain/i.test(e?.message || "")) throw e;
+      await prov.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: "Elysium", rpcUrls: YoalsRPC.LISTS[99901], blockExplorerUrls: [EX], nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 } }] });
+    }
+  }
+  function revokeMsg(html, cls) { const m = $("rv-msg"); m.innerHTML = html; m.className = "msg" + (cls ? " " + cls : ""); m.hidden = false; }
+
+  $("aps").addEventListener("click", async (e) => {
+    if (e.target.closest("#ap-more")) { st.apsAll = true; drawApprovals(); return; }
+    if (e.target.closest(".rv-connect")) {
+      await W.open();
+      if (W.account && st && W.account.toLowerCase() !== st.address.toLowerCase()) revokeMsg(`The connected wallet (${short(W.account)}) did not give these approvals. Only ${short(st.address)} can revoke them.`, "bad");
+      drawApprovals();
+      return;
+    }
+    const b = e.target.closest("button.rv");
+    if (!b || !st) return;
+    if (!W.account || W.account.toLowerCase() !== st.address.toLowerCase()) { drawApprovals(); return; }
+    const token = b.dataset.token, spender = b.dataset.spender, sym = b.dataset.sym;
+    b.disabled = true; b.textContent = "Confirm…";
+    try {
+      revokeMsg(`Revoking ${esc(sym)} for ${short(spender)}. Confirm in your wallet…`);
+      await ensureMainnet(W.provider);
+      const hash = await W.provider.request({ method: "eth_sendTransaction", params: [{ from: W.account, to: token, data: S.revokeData(spender) }] });
+      b.textContent = "Pending…";
+      revokeMsg(`Sent. Waiting for Elysium to confirm · <a href="${EX}/tx/${hash}" target="_blank" rel="noopener">view ↗</a>`);
+      const rc = await window.YoalsRPC.provider(99901).waitForTransaction(hash, 1, 120000);
+      if (!rc || rc.status !== 1) throw new Error("The revoke transaction failed on-chain.");
+      st.aps.list = st.aps.list.filter((a) => !(a.token === token && a.spender === spender));
+      drawApprovals();
+      revokeMsg(`Revoked: ${esc(sym)} can no longer be spent by ${short(spender)} · <a href="${EX}/tx/${hash}" target="_blank" rel="noopener">transaction ↗</a>`, "ok");
+    } catch (err) {
+      b.disabled = false; b.textContent = "Revoke";
+      const m = err?.code === 4001 || err?.code === "ACTION_REJECTED" ? "You rejected the request in your wallet." : err?.shortMessage || err?.message || "The revoke failed.";
+      revokeMsg(esc(m), "bad");
+    }
+  });
+  W.onChange(() => { if (st && st.aps) drawApprovals(); });
+  W.restore && W.restore();
+
+  // A shared link: /scan?address=0x…
+  const q = new URLSearchParams(location.search).get("address");
+  if (q) start(q);
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="journey.js?v=7"></script>
+</body>
+</html>

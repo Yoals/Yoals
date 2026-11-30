@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>$YOALS · YOALS</title>
+<meta name="description" content="$YOALS, the YOALS token on Elysium, launched on Montra. The only official contract address is the one on this page.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="$YOALS on Elysium">
+<meta property="og:description" content="$YOALS, the YOALS token on Elysium, launched on Montra. The only official contract address is the one on this page.">
+<meta property="og:url" content="https://yoalsagent.com/token">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: the safety layer for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$YOALS on Elysium">
+<meta name="twitter:description" content="$YOALS, the YOALS token on Elysium, launched on Montra. The only official contract address is the one on this page.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+<style>
+/* $YOALS: one card with the official contract address, read from deployments/yoals-token.json */
+.tk-hero{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.tk-mark{width:96px;height:96px;border-radius:50%;background:#010408 url(mark.png?v=2) center/cover no-repeat;box-shadow:0 0 0 1px var(--accent),0 0 34px rgba(34,228,255,.45);flex:none}
+.tk-hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;line-height:1;letter-spacing:.02em}
+.tk-hero h1 em{font-style:normal;color:var(--accent)}
+.tk-card{margin-top:34px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:22px;max-width:780px}
+.tk-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.tk-facts{grid-template-columns:1fr}}
+.tk-facts div{border:1px solid var(--rule);border-radius:12px;padding:14px;min-width:0}
+.tk-facts span,.tk-ca span{display:block;font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tk-facts b{display:block;font:700 20px var(--f-mono);margin-top:6px}
+.tk-ca{margin-top:16px;border:1px solid var(--rule-strong);border-radius:12px;padding:16px}
+.tk-ca .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tk-ca code{font:600 15px var(--f-mono);overflow-wrap:anywhere;color:var(--ink)}
+.tk-ca .wait{color:var(--ink-2);font-size:15px;margin-top:8px}
+.tk-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tk-actions[hidden]{display:none}
+section{margin-top:36px;max-width:780px}
+section h2{font-size:24px;font-weight:800;margin-bottom:8px}
+section p,section li{color:var(--ink-2)}
+ol.steps{line-height:1.8;padding-left:20px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html" aria-current="page">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">Token</span>
+    <div class="tk-hero" style="margin-top:14px">
+      <span class="tk-mark" aria-hidden="true"></span>
+      <h1><em>$</em>YOALS</h1>
+    </div>
+    <p>The YOALS token on Elysium, launched on Montra.</p>
+  </header>
+
+  <div class="tk-card">
+    <div class="tk-facts">
+      <div><span>Ticker</span><b>$YOALS</b></div>
+      <div><span>Chain</span><b>Elysium</b></div>
+      <div><span>Launchpad</span><b>Montra</b></div>
+    </div>
+    <div class="tk-ca">
+      <span>Official contract address</span>
+      <div id="ca-box"><p class="wait">Reading…</p></div>
+    </div>
+    <div class="tk-actions" id="actions" hidden>
+      <a class="btn primary" id="a-check" href="check.html">Check $YOALS with YOALS</a>
+      <a class="btn" id="a-swap" href="swap.html">Swap</a>
+      <a class="btn" id="a-montra" href="#" target="_blank" rel="noopener" hidden>Montra ↗</a>
+      <a class="btn" id="a-ex" href="#" target="_blank" rel="noopener">Explorer ↗</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Avoid fake $YOALS</h2>
+    <ol class="steps">
+      <li>The contract address on this page is the only official one. Anything else using the name is not YOALS.</li>
+      <li>Compare the full address, not just the first and last characters.</li>
+      <li>Run it through <a href="check.html">YOALS Check</a> before you buy. A copy of the token will show up as a different address.</li>
+      <li>YOALS admins never message you first and never ask for your seed phrase or private key.</li>
+    </ol>
+  </section>
+
+  <p class="callout" style="margin-top:28px;max-width:780px">$YOALS is a token launched on Montra. It is not an investment product, carries no promise of value or returns, and can lose all of its value. Only buy what you can afford to lose. Not investment advice.</p>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=6"></script>
+<script src="nav.js?v=5"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a || "");
+  fetch("deployments/yoals-token.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((t) => {
+      if (!isAddr(t.address)) {
+        $("ca-box").innerHTML = '<p class="wait">Not published yet. Until an address appears here, any $YOALS address you see elsewhere is not official.</p>';
+        return;
+      }
+      const a = t.address;
+      $("ca-box").innerHTML = `<div class="row"><code>${a}</code><button class="btn sm" type="button" id="copy">Copy</button></div>`;
+      $("copy").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(a); $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy"), 1500); } catch (_) {}
+      });
+      $("a-check").href = "check.html?token=" + a;
+      $("a-swap").href = "swap.html?token=" + a;
+      $("a-ex").href = "https://elysium.kinetiq.xyz/token/" + a;
+      if (/^https:\/\//.test(t.montraUrl || "")) { $("a-montra").href = t.montraUrl; $("a-montra").hidden = false; }
+      $("actions").hidden = false;
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOALS Terms</title>
+<meta name="description" content="Terms of use and risk disclosure for the YOALS website, API, MCP server and smart contracts.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YOALS">
+<meta property="og:title" content="YOALS · See who bundled it before you buy">
+<meta property="og:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta property="og:url" content="https://yoalsagent.com/terms.html">
+<meta property="og:image" content="https://yoalsagent.com/og-card.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOALS: See who bundled it before you buy. Token checks and guarded wallets for onchain agents on Elysium.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOALS · See who bundled it before you buy">
+<meta name="twitter:description" content="Free token safety checks on Elysium: bundles, snipers, top holders and a test buy and sell through the launchpad's own pool, in seconds. Plus guarded wallets for AI agents.">
+<meta name="twitter:image" content="https://yoalsagent.com/og-card.png?v=4">
+<link rel="icon" href="mark-64.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>/* fallback if theme.css does not load */html,body{background:#010408;color:#E6FDFF}a{color:#22E4FF}</style>
+<link rel="stylesheet" href="theme.css?v=19">
+</head>
+<body>
+<nav class="topnav">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>YOALS</a>
+    <div class="links"><a href="check.html">Check</a><a href="scan.html">Wallet Scan</a><a href="launches.html">Launches</a><a href="swap.html">Swap</a><a href="guard.html">Guard</a><a href="token.html">$YOALS</a><a href="docs.html">Docs</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow">Legal</span>
+    <h1 style="margin-top:10px">Terms of use</h1>
+    <p>Last updated 18 November 2026.</p>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="toc" aria-label="On this page">
+      <a href="#about">1. About these terms</a>
+      <a href="#service">2. What YOALS is</a>
+      <a href="#risk">3. Risk disclosure</a>
+      <a href="#noadvice">4. No advice</a>
+      <a href="#wallets">5. Wallets and keys</a>
+      <a href="#testnet">6. Testnet</a>
+      <a href="#api">7. API and MCP use</a>
+      <a href="#prohibited">8. Prohibited use</a>
+      <a href="#liability">9. Liability</a>
+      <a href="#changes">10. Changes</a>
+      <a href="#contact">11. Contact</a>
+    </aside>
+
+    <article class="prose">
+      <div class="callout info">Plain-language summary: YOALS is free, experimental software. It runs on public smart contracts you interact with directly from your own wallet. Automated checks can be wrong, smart contracts can have bugs, and you can lose money. You are responsible for your own decisions.</div>
+
+      <h2 id="about">1. About these terms</h2>
+      <p>These terms apply to the YOALS website, the Check page, the HTTP API, the MCP server, the agent skill file, and the YOALS smart contracts on Elysium (together, "YOALS"). By using YOALS you agree to them. If you do not agree, do not use YOALS.</p>
+
+      <h2 id="service">2. What YOALS is</h2>
+      <p>YOALS is an interface and a set of open-source smart contracts. YOALS does not hold your funds, does not hold your private keys, and cannot move funds in your wallet. Transactions happen between your wallet and public contracts on Elysium, and you sign each one yourself.</p>
+      <p>YOALS is not a bank, broker, exchange, lender, investment adviser or custodian.</p>
+
+      <h2 id="risk">3. Risk disclosure</h2>
+      <p>Using YOALS and blockchains carries real risk. In particular:</p>
+      <ul>
+        <li><strong>Smart contract risk.</strong> Software can have bugs. A bug in a YOALS contract could cause the loss of funds held in it.</li>
+        <li><strong>Check can be wrong.</strong> A safety score is the output of automated checks. It can miss risks, and a token's behaviour can change after it is checked. A high score is not a guarantee and a low score is not proof of fraud.</li>
+        <li><strong>Guard.</strong> Guard limits what an agent key can spend, but an approved router may send swap output to any address the agent chooses. Losses up to your limits are possible if an agent key leaks.</li>
+        <li><strong>Agents.</strong> AI agents can misread instructions and make mistakes. You are responsible for any agent you run.</li>
+        <li><strong>Network risk.</strong> Elysium (a new chain, live since November 2026), its RPC, its bridge, launchpads or third-party contracts (such as Uniswap) can fail, pause or behave unexpectedly.</li>
+        <li><strong>Regulatory risk.</strong> Laws on digital assets differ by country and can change. You are responsible for following the laws that apply to you.</li>
+      </ul>
+      <p>Only use amounts you can afford to lose.</p>
+
+      <h2 id="noadvice">4. No advice</h2>
+      <p>Nothing on YOALS is financial, investment, legal or tax advice, or a recommendation to buy, sell or hold any asset. Check results, scores, stats and examples are information only.</p>
+
+      <h2 id="wallets">5. Wallets and keys</h2>
+      <p>You are solely responsible for your wallet, private keys and seed phrase, and for every transaction you sign. YOALS will never ask for your private key or seed phrase. Anyone who does is not YOALS.</p>
+
+      <h2 id="testnet">6. Testnet</h2>
+      <p>Testnet tokens, including test HYPE, tUSD and test ETH, have no value and cannot be exchanged for money. Testnet balances may be reset at any time.</p>
+
+      <h2 id="api">7. API and MCP use</h2>
+      <p>You may use the Check API and MCP server in your own tools and agents, within the published rate limits. Do not attempt to get around rate limits, overload the service, or present YOALS results as your own guarantee. The API and MCP server may change or become unavailable without notice.</p>
+
+      <h2 id="prohibited">8. Prohibited use</h2>
+      <p>Do not use YOALS to break the law, launder money, evade sanctions, attack or exploit the contracts or other users, or misrepresent YOALS results. If you find a vulnerability, please report it privately instead of exploiting it.</p>
+
+      <h2 id="liability">9. Liability</h2>
+      <p>YOALS is provided "as is" and "as available", without warranties of any kind. To the maximum extent allowed by law, the YOALS team is not liable for any loss of funds, profits or data, or for any indirect or consequential damages, arising from your use of YOALS, the contracts, third-party services or AI agents.</p>
+
+      <h2 id="changes">10. Changes</h2>
+      <p>We may update these terms. The date at the top shows the latest version. Continuing to use YOALS after a change means you accept the updated terms.</p>
+
+      <h2 id="contact">11. Contact</h2>
+      <p>Questions and security reports: open an issue or contact the team through the YOALS GitHub repository.</p>
+
+      <div class="callout">These terms are a starting template written for an experimental project. They are not legal advice. Have them reviewed by a lawyer before YOALS handles real user funds.</div>
+    </article>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="logo.js?v=2"></script>
+<script src="footer.js?v=6"></script>
+<script src="nav.js?v=5"></script>
+</body>
+</html>
